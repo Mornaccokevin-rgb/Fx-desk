@@ -224,7 +224,143 @@
     .theme-toggle-btn:hover {
         border-color: var(--fx-vl);
         color: var(--fx-vl)
-    }/* HUB */
+    }/* ══ HUB « LIQUID GLASS » ══════════════════════════════════════════
+       Fond : ville dessinée sur un canvas (nuit en sombre, coucher de soleil en clair).
+       Panneaux : verre dépoli (flou + saturation), liseré lumineux, reflet qui suit le pointeur. */
+    #hub {
+        --g-t: rgba(255, 255, 255, .96); --g-t2: rgba(232, 238, 255, .74); --g-t3: rgba(222, 230, 255, .54);
+        --g-bg: rgba(255, 255, 255, .085); --g-bg2: rgba(255, 255, 255, .03); --g-bd: rgba(255, 255, 255, .2);
+        --g-hi: rgba(255, 255, 255, .5); --g-sh: rgba(0, 0, 0, .45); --g-shine: rgba(255, 255, 255, .15);
+        --g-chip: rgba(255, 255, 255, .1); --g-chip-on: rgba(255, 255, 255, .26); --g-track: rgba(255, 255, 255, .12);
+        --g-pos: #4ade80; --g-neg: #fb7185; --g-mid: #fbbf24; --g-gold: #f5d060;
+        position: relative; color: var(--g-t); background: #04050d
+    }
+    body.light-mode #hub {
+        --g-t: #0b1324; --g-t2: rgba(11, 19, 36, .74); --g-t3: rgba(11, 19, 36, .55);
+        --g-bg: rgba(255, 255, 255, .5); --g-bg2: rgba(255, 255, 255, .26); --g-bd: rgba(255, 255, 255, .65);
+        --g-hi: rgba(255, 255, 255, .95); --g-sh: rgba(24, 44, 84, .22); --g-shine: rgba(255, 255, 255, .55);
+        --g-chip: rgba(255, 255, 255, .45); --g-chip-on: rgba(255, 255, 255, .9); --g-track: rgba(11, 19, 36, .1);
+        --g-pos: #047857; --g-neg: #be123c; --g-mid: #b45309; --g-gold: #8a5a00;
+        background: #58779c
+    }
+    #hub .hub-sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; display: block }
+    #hub .hub-veil { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(180deg, rgba(2, 4, 14, .35), rgba(2, 4, 14, 0) 28%, rgba(2, 4, 14, 0) 62%, rgba(2, 4, 14, .45)) }
+    body.light-mode #hub .hub-veil { background: linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, 0) 30%, rgba(20, 40, 70, 0) 60%, rgba(20, 40, 70, .25)) }
+    #hub .hub-wrap { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; padding: 22px 26px 34px }
+    #hub .glass {
+        position: relative; isolation: isolate; border-radius: 26px;
+        background: linear-gradient(150deg, var(--g-bg), var(--g-bg2));
+        -webkit-backdrop-filter: blur(26px) saturate(175%); backdrop-filter: blur(26px) saturate(175%);
+        border: 1px solid var(--g-bd);
+        box-shadow: inset 0 1px 0 var(--g-hi), inset 0 -1px 0 rgba(255, 255, 255, .05), 0 26px 60px -18px var(--g-sh)
+    }
+    #hub .glass::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
+        background: radial-gradient(560px circle at var(--mx, 18%) var(--my, -20%), var(--g-shine), transparent 45%) }
+    #hub .glass::after { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+        background: linear-gradient(140deg, rgba(255, 255, 255, .75), rgba(255, 255, 255, .1) 30%, rgba(255, 255, 255, 0) 58%, rgba(255, 255, 255, .3));
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude }
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+        #hub .glass { background: rgba(16, 20, 38, .86) }
+        body.light-mode #hub .glass { background: rgba(255, 255, 255, .88) }
+    }
+    #hub .hub-top { display: flex; align-items: center; gap: 16px; padding: 10px 12px 10px 18px; border-radius: 22px }
+    #hub .hub-id { display: flex; align-items: center; gap: 10px; flex: none }
+    #hub .hub-emb { font-size: 20px; filter: drop-shadow(0 0 12px rgba(245, 208, 96, .55)) }
+    #hub .hub-name { font-family: 'Cinzel', Georgia, serif; font-weight: 700; letter-spacing: .16em; font-size: 15px; text-transform: uppercase;
+        background: linear-gradient(135deg, #b8860b, #f5d060 45%, #fff1b3 52%, #f5d060 60%, #b8860b); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent }
+    body.light-mode #hub .hub-name { background: linear-gradient(135deg, #6b4500, #a8740a 45%, #c8900a 55%, #6b4500); -webkit-background-clip: text; background-clip: text }
+    #hub .hub-sess { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; justify-content: flex-end }
+    #hub .ses { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; font-size: 11.5px; color: var(--g-t2); background: var(--g-chip); border: 1px solid var(--g-bd) }
+    #hub .ses i { width: 7px; height: 7px; border-radius: 50%; background: var(--g-t3) }
+    #hub .ses.on { color: var(--g-t) }
+    #hub .ses.on i { background: var(--g-pos); box-shadow: 0 0 0 3px color-mix(in srgb, var(--g-pos) 25%, transparent) }
+    #hub .hub-top-r { display: flex; align-items: center; gap: 10px; flex: none }
+    #hub .hub-clock { font-variant-numeric: tabular-nums; font-size: 14px; font-weight: 600; letter-spacing: .02em }
+    #hub .hub-ico { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 17px; cursor: pointer; color: var(--g-t); background: var(--g-chip); border: 1px solid var(--g-bd); transition: background .2s }
+    #hub .hub-ico:hover { background: var(--g-chip-on) }
+    #hub .hub-hello { padding: 26px 6px 18px }
+    #hub .hub-hello h1 { font-size: clamp(28px, 4vw, 42px); font-weight: 600; letter-spacing: -.02em; line-height: 1.1; text-shadow: 0 2px 24px rgba(0, 0, 0, .35) }
+    body.light-mode #hub .hub-hello h1 { text-shadow: 0 1px 18px rgba(255, 255, 255, .6) }
+    #hub .hub-hello p { margin-top: 6px; font-size: 14px; color: var(--g-t2) }
+    #hub .hub-bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px }
+    #hub .t-acc { grid-column: span 7 } #hub .t-mc { grid-column: span 5 }
+    #hub .t-dfx, #hub .t-set, #hub .t-cal { grid-column: span 4 }
+    @media (max-width: 1100px) { #hub .t-acc { grid-column: span 12 } #hub .t-mc { grid-column: span 6 } #hub .t-cal { grid-column: span 6 } #hub .t-dfx, #hub .t-set { grid-column: span 6 } }
+    @media (max-width: 720px) { #hub .hub-bento { gap: 14px } #hub .t-acc, #hub .t-mc, #hub .t-dfx, #hub .t-set, #hub .t-cal { grid-column: span 12 }
+        #hub .hub-wrap { padding: 14px 14px 28px } #hub .hub-top { flex-wrap: wrap; padding: 10px 10px 10px 14px } #hub .hub-sess { order: 3; width: 100%; justify-content: flex-start; margin-left: 0 } #hub .hub-top-r { margin-left: auto } }
+    #hub .tile { padding: 20px 22px 20px; cursor: pointer; transition: transform .25s ease, box-shadow .25s ease; min-width: 0; display: flex; flex-direction: column; gap: 14px; outline: none }
+    #hub .tile:hover { transform: translateY(-2px) }
+    #hub .tile:focus-visible { box-shadow: inset 0 1px 0 var(--g-hi), 0 0 0 3px color-mix(in srgb, var(--g-gold) 70%, transparent), 0 26px 60px -18px var(--g-sh) }
+    @media (prefers-reduced-motion: reduce) { #hub .tile { transition: none } #hub .tile:hover { transform: none } }
+    #hub .tile-h { display: flex; align-items: center; gap: 12px; min-width: 0 }
+    #hub .tile-ic { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-size: 19px; flex: none; background: var(--g-chip); border: 1px solid var(--g-bd); box-shadow: inset 0 1px 0 var(--g-hi) }
+    #hub .tile-hd { min-width: 0; flex: 1 }
+    #hub .tile-k { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--g-t3); font-weight: 600 }
+    #hub .tile-t { font-size: 15.5px; font-weight: 600; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+    #hub .tile-go { flex: none; font-size: 12px; color: var(--g-t2); display: inline-flex; align-items: center; gap: 4px; padding: 6px 10px; border-radius: 999px; background: var(--g-chip); border: 1px solid var(--g-bd); transition: background .2s, color .2s }
+    #hub .tile:hover .tile-go { background: var(--g-chip-on); color: var(--g-t) }
+    #hub .tile-empty { font-size: 13px; color: var(--g-t3); line-height: 1.55; padding: 6px 0 }
+    #hub .acc-jr { display: flex; gap: 4px; flex: none }
+    #hub .acc-jr:empty { display: none }
+    @media (max-width: 720px) { #hub .t-acc .tile-h { flex-wrap: wrap } #hub .t-acc .acc-jr { order: 5; width: 100%; padding-left: 50px } }
+    #hub .acc-jr button { font: inherit; font-size: 11.5px; padding: 5px 10px; border-radius: 999px; cursor: pointer; color: var(--g-t2); background: transparent; border: 1px solid var(--g-bd) }
+    #hub .acc-jr button[aria-pressed="true"] { color: var(--g-t); background: var(--g-chip-on) }
+    #hub .acc-k { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--g-t3); font-weight: 600 }
+    #hub .acc-v { font-size: clamp(36px, 5vw, 54px); font-weight: 600; letter-spacing: -.03em; line-height: 1.05; margin-top: 4px; font-variant-numeric: tabular-nums }
+    #hub .acc-d { font-size: 13.5px; color: var(--g-t2); margin-top: 6px; line-height: 1.5 }
+    #hub .acc-d b { font-weight: 600 }
+    #hub .pos { color: var(--g-pos) } #hub .neg { color: var(--g-neg) }
+    #hub .acc-chart { position: relative; height: 128px; margin: 0 -6px }
+    #hub .acc-chart:empty { display: none }
+    #hub .acc-chart svg { display: block; width: 100%; height: 100% }
+    #hub .acc-chart text { font-size: 10px; fill: var(--g-t3); font-family: 'Space Grotesk', sans-serif }
+    #hub .hub-tip { position: absolute; pointer-events: none; transform: translate(-50%, -115%); padding: 6px 9px; border-radius: 10px; font-size: 11.5px; line-height: 1.45; white-space: nowrap; color: var(--g-t);
+        background: color-mix(in srgb, var(--g-bg) 60%, rgba(10, 14, 30, .75)); border: 1px solid var(--g-bd); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px) }
+    body.light-mode #hub .hub-tip { background: rgba(255, 255, 255, .85) }
+    #hub .acc-stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px }
+    @media (max-width: 900px) { #hub .acc-stats { grid-template-columns: repeat(3, minmax(0, 1fr)) } }
+    #hub .acc-stat { padding: 10px 12px; border-radius: 16px; background: var(--g-chip); border: 1px solid var(--g-bd) }
+    #hub .acc-stat span { display: block; font-size: 10.5px; color: var(--g-t3); letter-spacing: .06em; text-transform: uppercase }
+    #hub .acc-stat b { display: block; font-size: 16px; font-weight: 600; margin-top: 3px; font-variant-numeric: tabular-nums; white-space: nowrap }
+    #hub .acc-last { font-size: 12.5px; color: var(--g-t2) }
+    #hub .acc-last:empty { display: none }
+    #hub .mc-sub { font-size: 12px; color: var(--g-t3); margin-top: -6px }
+    #hub .mc-list { display: flex; flex-direction: column; gap: 6px }
+    #hub .mc-r { display: grid; grid-template-columns: 16px 64px minmax(0, 1fr) 30px 22px; align-items: center; gap: 10px; font-size: 13px }
+    #hub .mc-r .rk { color: var(--g-t3); font-size: 11px; font-variant-numeric: tabular-nums }
+    #hub .mc-r .cd { font-weight: 600; white-space: nowrap }
+    #hub .mc-r .tr { height: 8px; border-radius: 99px; background: var(--g-track); overflow: hidden }
+    #hub .mc-r .tr i { display: block; height: 100%; border-radius: 99px }
+    #hub .mc-r .sc { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums }
+    #hub .mc-r .vs { text-align: center; font-size: 11px }
+    #hub .mc-fg { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: var(--g-chip); border: 1px solid var(--g-bd); font-size: 12.5px }
+    #hub .mc-fg:empty { display: none }
+    #hub .mc-xs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+    #hub .mc-xs:empty { display: none }
+    #hub .mc-x { padding: 10px 12px; border-radius: 16px; background: var(--g-chip); border: 1px solid var(--g-bd); min-width: 0 }
+    #hub .mc-x span { display: block; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--g-t3) }
+    #hub .mc-x b { display: block; font-size: 13.5px; font-weight: 600; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+    #hub .mc-x p { font-size: 11.5px; color: var(--g-t2); line-height: 1.45; margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden }
+    @media (max-width: 420px) { #hub .mc-xs { grid-template-columns: 1fr } }
+    #hub .mc-fg .gauge { position: relative; height: 8px; border-radius: 99px; background: linear-gradient(90deg, #ef4444, #f59e0b 35%, #a3a3a3 50%, #84cc16 65%, #22c55e) }
+    #hub .mc-fg .gauge i { position: absolute; top: 50%; width: 14px; height: 14px; border-radius: 50%; transform: translate(-50%, -50%); background: #fff; border: 2px solid rgba(0, 0, 0, .55) }
+    #hub .mc-fg b { font-size: 15px; font-variant-numeric: tabular-nums }
+    #hub .lst { display: flex; flex-direction: column; gap: 4px }
+    #hub .li { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 14px; border: 1px solid transparent; transition: background .2s, border-color .2s }
+    #hub .li:hover { background: var(--g-chip); border-color: var(--g-bd) }
+    #hub .li .w { font-size: 11.5px; color: var(--g-t3); line-height: 1.3; font-variant-numeric: tabular-nums }
+    #hub .li .w b { display: block; color: var(--g-t2); font-weight: 600; font-size: 12px }
+    #hub .li .m { min-width: 0 }
+    #hub .li .m b { display: block; font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+    #hub .li .m span { display: block; font-size: 11.5px; color: var(--g-t3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px }
+    #hub .pill { font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--g-bd); white-space: nowrap; color: var(--g-t2) }
+    #hub .pill.fav { color: var(--g-pos); border-color: color-mix(in srgb, var(--g-pos) 45%, transparent) }
+    #hub .pill.mit { color: var(--g-mid); border-color: color-mix(in srgb, var(--g-mid) 45%, transparent) }
+    #hub .pill.def { color: var(--g-neg); border-color: color-mix(in srgb, var(--g-neg) 45%, transparent) }
+    #hub .hub-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 26px; font-size: 11.5px; color: var(--g-t3); text-shadow: 0 1px 8px rgba(0, 0, 0, .3) }
+    body.light-mode #hub .hub-foot { text-shadow: none; color: rgba(255, 255, 255, .85) }
+
+    /* HUB */
     .hub-brand {
         font-family: 'Cinzel', Georgia, serif;
         font-size: clamp(32px, 6vw, 56px);
@@ -3644,75 +3780,51 @@
         </div>
     </div>
 
-    <!-- ══════ HUB SPHINX ALLIANCE ══════ -->
+    <!-- ══════ HUB SPHINX ALLIANCE — panneaux « liquid glass » sur une ville la nuit (le jour en thème clair) ══════ -->
     <div id="hub" class="screen">
-        <div style="padding:64px 24px 48px;text-align:center;background:radial-gradient(ellipse 80% 40% at 50% 0%,rgba(120,80,0,0.1),transparent)">
-            <div style="position:absolute;top:24px;right:24px;display:flex;gap:8px;align-items:center">
-                <button class="theme-toggle-btn" onclick="openSettings()" title="Paramètres">
-                    <i class="ti ti-settings"></i>
-                </button>
-            </div>
-            <span class="hub-emblem">⚜</span>
-            <h1 class="hub-brand">Sphinx Alliance</h1>
-            <p class="hub-tag">Intelligence · Discipline · Edge</p>
-            <div class="hub-rule"></div>
-            <p class="hub-eye">Modules</p>
-            <div class="hub-grid">
-
-                <!-- FX Macro Compass — ACTIF -->
-                <div class="mod-card live" onclick="openScreen('fxmacro')">
-                    <div class="mod-status">
-                        <span class="dot"></span>
-                        Actif
-                    </div>
-                    <div class="mod-icon">🌍</div>
-                    <div class="mod-name">FX Macro Compass</div>
-                    <div class="mod-desc">Terminal macro forex : 9 devises notées sur la croissance, l'inflation et la politique monétaire.</div>
-                    <div class="mod-arr">→</div>
+        <canvas class="hub-sky" id="hub-sky" aria-hidden="true"></canvas>
+        <div class="hub-veil" aria-hidden="true"></div>
+        <div class="hub-wrap">
+            <header class="glass hub-top">
+                <div class="hub-id"><span class="hub-emb">⚜</span><span class="hub-name">Sphinx Alliance</span></div>
+                <div class="hub-sess" id="hub-sess" aria-label="Sessions de marché"></div>
+                <div class="hub-top-r">
+                    <span class="hub-clock" id="hub-clock"></span>
+                    <button type="button" class="hub-ico" onclick="openSettings()" title="Paramètres" aria-label="Paramètres"><i class="ti ti-settings"></i></button>
                 </div>
-
-                <!-- Performance Tracker — ACTIF -->
-                <div class="mod-card live" onclick="openScreen('fxdesk')">
-                    <div class="mod-status">
-                        <span class="dot"></span>
-                        Actif
+            </header>
+            <div class="hub-hello"><h1 id="hub-greet">Bonjour</h1><p id="hub-date"></p></div>
+            <main class="hub-bento">
+                <section class="glass tile t-acc" data-open="fxdesk" tabindex="0" role="link" aria-label="Ouvrir le Performance Tracker">
+                    <div class="tile-h"><span class="tile-ic"><i class="ti ti-chart-line"></i></span><div class="tile-hd"><div class="tile-k">Performance Tracker</div><div class="tile-t">Compte de trading</div></div><div class="acc-jr" id="hub-jr"></div><span class="tile-go">Ouvrir <i class="ti ti-arrow-up-right"></i></span></div>
+                    <div class="acc-top">
+                        <div><div class="acc-k" id="hub-cap-k">Capital actuel</div><div class="acc-v" id="hub-cap">—</div><div class="acc-d" id="hub-cap-d">Chargement du compte…</div></div>
                     </div>
-                    <div class="mod-icon">📈</div>
-                    <div class="mod-name">Performance Tracker</div>
-                    <div class="mod-desc">Votre journal de trading : statistiques, courbe de capital et suivi des performances.</div>
-                    <div class="mod-arr">→</div>
-                </div>
-
-                <!-- Journal de Synthèse Macro — ACTIF -->
-                <div class="mod-card live" onclick="openScreen('macroprep')">
-                    <div class="mod-status">
-                        <span class="dot"></span>
-                        Actif
-                    </div>
-                    <div class="mod-icon">🧠</div>
-                    <div class="mod-name">Daily FX</div>
-                    <div class="mod-desc">Les synthèses macro post-annonces (NFP, CPI, FOMC) : la mémoire des marchés, à consulter au quotidien.</div>
-                    <div class="mod-arr">→</div>
-                </div>
-
-                <!-- Set-ups fondamentaux (IA) — ACTIF -->
-                <div class="mod-card live" onclick="openScreen('setups')">
-                    <div class="mod-status">
-                        <span class="dot"></span>
-                        Actif
-                    </div>
-                    <div class="mod-icon">🎯</div>
-                    <div class="mod-name">Set-ups fondamentaux</div>
-                    <div class="mod-desc">Les set-ups de l'alliance (graphiques légendés, thèse) : l'IA les confronte au Macro Compass et au Daily FX pour dire s'ils tiennent fondamentalement.</div>
-                    <div class="mod-arr">→</div>
-                </div>
-
-            </div>
-            <div class="hub-footer">
-                <span>Sphinx Alliance</span>
-                <span>·</span>
-                <span>Tous droits réservés</span>
-            </div>
+                    <div class="acc-chart" id="hub-eq"></div>
+                    <div class="acc-stats" id="hub-stats"></div>
+                    <div class="acc-last" id="hub-last"></div>
+                </section>
+                <section class="glass tile t-mc" data-open="fxmacro" data-view="macro" tabindex="0" role="link" aria-label="Ouvrir le FX Macro Compass">
+                    <div class="tile-h"><span class="tile-ic"><i class="ti ti-world"></i></span><div class="tile-hd"><div class="tile-k">FX Macro Compass</div><div class="tile-t">Force relative des devises</div></div><span class="tile-go">Ouvrir <i class="ti ti-arrow-up-right"></i></span></div>
+                    <div class="mc-sub" id="hub-mc-sub"></div>
+                    <div class="mc-list" id="hub-mc"><div class="tile-empty">Chargement…</div></div>
+                    <div class="mc-fg" id="hub-fg"></div>
+                    <div class="mc-xs" id="hub-mc-x"></div>
+                </section>
+                <section class="glass tile t-dfx" data-open="macroprep" tabindex="0" role="link" aria-label="Ouvrir le Daily FX">
+                    <div class="tile-h"><span class="tile-ic"><i class="ti ti-news"></i></span><div class="tile-hd"><div class="tile-k">Daily FX</div><div class="tile-t">Dernières synthèses</div></div><span class="tile-go">Ouvrir <i class="ti ti-arrow-up-right"></i></span></div>
+                    <div class="lst" id="hub-dfx"><div class="tile-empty">Chargement…</div></div>
+                </section>
+                <section class="glass tile t-set" data-open="setups" tabindex="0" role="link" aria-label="Ouvrir les set-ups fondamentaux">
+                    <div class="tile-h"><span class="tile-ic"><i class="ti ti-target"></i></span><div class="tile-hd"><div class="tile-k">Set-ups fondamentaux</div><div class="tile-t">Verdict de l'IA</div></div><span class="tile-go">Ouvrir <i class="ti ti-arrow-up-right"></i></span></div>
+                    <div class="lst" id="hub-set"><div class="tile-empty">Chargement…</div></div>
+                </section>
+                <section class="glass tile t-cal" data-open="fxmacro" data-view="calendrier" tabindex="0" role="link" aria-label="Ouvrir le calendrier économique">
+                    <div class="tile-h"><span class="tile-ic"><i class="ti ti-calendar-event"></i></span><div class="tile-hd"><div class="tile-k">Agenda</div><div class="tile-t">Annonces fortes</div></div><span class="tile-go">Calendrier <i class="ti ti-arrow-up-right"></i></span></div>
+                    <div class="lst" id="hub-cal"><div class="tile-empty">Chargement…</div></div>
+                </section>
+            </main>
+            <footer class="hub-foot"><span>Sphinx Alliance</span><span>·</span><span>Tous droits réservés</span><span>·</span><span>Rien n'est un conseil en investissement</span></footer>
         </div>
     </div>
 
@@ -6431,6 +6543,281 @@ Ce qui manque ou est daté.`;
     // ── NAVIGATION ────────────────────────────────────────────────
     // Tout le site est derrière la connexion : ces écrans exigent un user authentifié.
     const PROTECTED_SCREENS = ['hub', 'fxdesk', 'fxmacro', 'macroprep', 'setups'];
+    /* ══ HUB « LIQUID GLASS » ═══════════════════════════════════════════
+       Page d'accueil après connexion : compte de trading (journal du Performance Tracker),
+       Macro Compass, Daily FX, set-ups et agenda, sur une ville dessinée au canvas. */
+    /* Ville la nuit (thème sombre) ou au coucher du soleil (thème clair), dessinée une fois sur un canvas.
+       Générateur pseudo-aléatoire à graine fixe : la même ville à chaque visite. */
+    function hubDrawSkyline(cv, light) {
+      const dpr = Math.min(2, window.devicePixelRatio || 1), W = Math.max(320, cv.clientWidth), H = Math.max(480, cv.clientHeight);
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      let seed = 977;
+      const rnd = () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+      const R = (a, b) => a + (b - a) * rnd();
+      const hz = Math.round(H * (W < 700 ? 0.84 : 0.8));          // ligne des quais : l'eau en dessous
+      const P = light ? {
+        sky: [[0, '#2c5fa8'], [.34, '#5a8ccd'], [.6, '#a7c0dc'], [.78, '#efc8a3'], [.91, '#ffaa70'], [1, '#ff935a']],
+        glow: 'rgba(255,170,100,.45)', sun: [W * .7, hz - H * .26, H * .05], seaBase: '#58779c',
+        layers: ['#a7b4c8', '#7d8ea8', '#55667f', '#36435a'], win: ['rgba(255,236,200,.75)', 'rgba(220,235,255,.55)'], winP: [0.04, 0.08, 0.12, 0.16],
+        haze: 'rgba(246,214,186,', water: ['rgba(62,92,130,.18)', 'rgba(30,48,76,.55)'], beacon: '#ff5a4a'
+      } : {
+        sky: [[0, '#03050f'], [.38, '#08102a'], [.66, '#1c1940'], [.84, '#4a2650'], [.95, '#a1465a'], [1, '#e2774f']],
+        glow: 'rgba(255,120,80,.35)', sun: [W * .8, H * .15, H * .038], seaBase: '#04050d',
+        layers: ['#2d2752', '#1d1b3d', '#121229', '#0a0a18'], win: ['rgba(255,214,140,.95)', 'rgba(170,210,255,.85)', 'rgba(255,244,214,.9)'], winP: [0.18, 0.26, 0.34, 0.4],
+        haze: 'rgba(120,60,100,', water: ['rgba(6,8,22,.35)', 'rgba(2,3,10,.85)'], beacon: '#ff3b30'
+      };
+      // ciel
+      const g = c.createLinearGradient(0, 0, 0, hz); P.sky.forEach(([o, col]) => g.addColorStop(o, col));
+      c.fillStyle = g; c.fillRect(0, 0, W, hz + 1);
+      if (light) {   // soleil bas, halo chaud
+        const [sx, sy, sr] = P.sun, s = c.createRadialGradient(sx, sy, 0, sx, sy, sr * 9);
+        s.addColorStop(0, 'rgba(255,250,235,1)'); s.addColorStop(.11, 'rgba(255,236,200,.95)'); s.addColorStop(.13, 'rgba(255,200,140,.45)'); s.addColorStop(.45, 'rgba(255,170,110,.18)'); s.addColorStop(1, 'rgba(255,160,100,0)');
+        c.fillStyle = s; c.fillRect(0, 0, W, hz);
+      } else {       // étoiles et lune
+        for (let i = 0, n = Math.round(W * H / 5200); i < n; i++) {
+          const y = Math.pow(rnd(), 1.6) * hz * .7, a = R(.15, .85) * (1 - y / (hz * .75));
+          c.fillStyle = 'rgba(255,255,255,' + a.toFixed(2) + ')'; const r = rnd() < .06 ? 1.3 : .7; c.beginPath(); c.arc(R(0, W), y, r, 0, 7); c.fill();
+        }
+        const [mx, my, mr] = P.sun, m = c.createRadialGradient(mx, my, 0, mx, my, mr * 7);
+        m.addColorStop(0, 'rgba(255,251,240,1)'); m.addColorStop(.13, 'rgba(250,246,232,.97)'); m.addColorStop(.15, 'rgba(190,200,255,.16)'); m.addColorStop(.45, 'rgba(150,160,255,.06)'); m.addColorStop(1, 'rgba(140,150,255,0)');
+        c.fillStyle = m; c.beginPath(); c.arc(mx, my, mr * 7, 0, 7); c.fill();
+        c.fillStyle = 'rgba(205,200,185,.35)'; [[-.3, -.2, .28], [.25, .15, .2], [.05, .35, .16]].forEach(([dx, dy, r]) => { c.beginPath(); c.arc(mx + dx * mr, my + dy * mr, r * mr, 0, 7); c.fill(); });   // mers lunaires
+      }
+      // lueur de la ville sur l'horizon
+      const hg = c.createLinearGradient(0, hz - H * .35, 0, hz); hg.addColorStop(0, 'rgba(0,0,0,0)'); hg.addColorStop(1, P.glow);
+      c.fillStyle = hg; c.fillRect(0, hz - H * .35, W, H * .35);
+      // tours, du fond vers l'avant
+      const unit = Math.max(.75, Math.min(1.35, W / 1400));
+      const LAYERS = [{ h: [.22, .52], w: [26, 70], tall: 3 }, { h: [.16, .44], w: [34, 90], tall: 2 }, { h: [.1, .32], w: [40, 110], tall: 1 }, { h: [.05, .18], w: [50, 140], tall: 0 }];
+      LAYERS.forEach((L, li) => {
+        const col = P.layers[li], blds = [];
+        let x = -R(0, 40);
+        while (x < W + 40) {
+          const w = R(L.w[0], L.w[1]) * unit, h = R(L.h[0], L.h[1]) * hz * (W < 700 ? .85 : 1);
+          blds.push({ x, w, h }); x += w + (rnd() < .25 ? R(4, 18) * unit : -R(0, w * .25));
+        }
+        for (let k = 0; k < L.tall; k++) {   // quelques gratte-ciel repères
+          const w = R(30, 52) * unit; blds.push({ x: W * (0.12 + 0.76 * rnd()), w, h: hz * R(.5, .7) - li * hz * .08, tower: true });
+        }
+        blds.forEach(b => {
+          const top = hz - b.h; c.fillStyle = col;
+          c.beginPath();
+          const kind = b.tower ? (rnd() < .5 ? 'spire' : 'step') : (rnd() < .18 ? 'step' : rnd() < .12 ? 'slope' : 'flat');
+          if (kind === 'step') {
+            const s1 = b.w * .18, s2 = b.w * .34;
+            c.moveTo(b.x, hz); c.lineTo(b.x, top + b.h * .12); c.lineTo(b.x + s1, top + b.h * .12); c.lineTo(b.x + s1, top + b.h * .05); c.lineTo(b.x + s2, top + b.h * .05);
+            c.lineTo(b.x + s2, top); c.lineTo(b.x + b.w - s2, top); c.lineTo(b.x + b.w - s2, top + b.h * .05); c.lineTo(b.x + b.w - s1, top + b.h * .05); c.lineTo(b.x + b.w - s1, top + b.h * .12); c.lineTo(b.x + b.w, top + b.h * .12); c.lineTo(b.x + b.w, hz);
+          } else if (kind === 'spire') {
+            c.moveTo(b.x, hz); c.lineTo(b.x, top + b.h * .08); c.lineTo(b.x + b.w * .5, top - b.h * .06); c.lineTo(b.x + b.w, top + b.h * .08); c.lineTo(b.x + b.w, hz);
+          } else if (kind === 'slope') {
+            c.moveTo(b.x, hz); c.lineTo(b.x, top + b.w * .35); c.lineTo(b.x + b.w, top); c.lineTo(b.x + b.w, hz);
+          } else c.rect(b.x, top, b.w, b.h);
+          c.fill();
+          if (b.tower || (li > 0 && li < 3 && rnd() < .1)) {   // antenne et balise
+            const ax = b.x + b.w * .5, ah = (kind === 'spire' ? b.h * .06 : 0) + R(10, 34) * unit, ay = top - ah;
+            c.fillRect(ax - .7, ay, 1.4, ah + 2);
+            c.fillStyle = P.beacon; c.beginPath(); c.arc(ax, ay, 1.6, 0, 7); c.fill();
+          }
+          // fenêtres
+          const ww = li < 2 ? 2 : 3, wh = li < 2 ? 3 : 4.5, gx = li < 2 ? 4 : 6, gy = li < 2 ? 5 : 8;
+          for (let yy = top + b.h * .14 + 4; yy < hz - 6; yy += gy) {
+            for (let xx = b.x + 4; xx < b.x + b.w - ww - 3; xx += gx) {
+              if (rnd() > P.winP[li]) continue;
+              c.fillStyle = P.win[(rnd() * P.win.length) | 0]; c.globalAlpha = R(.35, 1) * (li < 2 ? .6 : 1);
+              c.fillRect(xx, yy, ww, wh);
+            }
+          }
+          c.globalAlpha = 1;
+        });
+        // brume entre les plans
+        const fz = c.createLinearGradient(0, hz - hz * .3, 0, hz); fz.addColorStop(0, P.haze + '0)'); fz.addColorStop(1, P.haze + (li < 3 ? '.22' : '.08') + ')');
+        c.fillStyle = fz; c.fillRect(0, hz - hz * .3, W, hz * .3);
+      });
+      // l'eau : reflet inversé, assombri, et quelques reflets lumineux
+      c.fillStyle = P.seaBase; c.fillRect(0, hz, W, H - hz);
+      c.save(); c.translate(0, 2 * hz); c.scale(1, -1); c.globalAlpha = light ? .45 : .5;
+      c.drawImage(cv, 0, 0, cv.width, Math.round(hz * dpr), 0, 0, W, hz); c.restore(); c.globalAlpha = 1;
+      const wg = c.createLinearGradient(0, hz, 0, H); wg.addColorStop(0, P.water[0]); wg.addColorStop(1, P.water[1]);
+      c.fillStyle = wg; c.fillRect(0, hz, W, H - hz);
+      for (let i = 0; i < W / 3; i++) {
+        const y = hz + Math.pow(rnd(), 1.5) * (H - hz), len = R(10, 80) * (1 - (y - hz) / (H - hz) * .5);
+        c.fillStyle = light ? 'rgba(255,240,220,' + R(.05, .22).toFixed(2) + ')' : 'rgba(255,210,150,' + R(.03, .16).toFixed(2) + ')';
+        c.fillRect(R(0, W), y, len, 1);
+      }
+      c.fillStyle = light ? 'rgba(40,52,70,.55)' : 'rgba(0,0,0,.6)'; c.fillRect(0, hz - 1, W, 2);   // ligne des quais
+    }
+    const HUB = { x: {}, xAt: 0, clock: null, skyKey: '' };
+    const HUB_FLAG = { USD: '🇺🇸', EUR: '🇪🇺', GBP: '🇬🇧', JPY: '🇯🇵', CHF: '🇨🇭', CAD: '🇨🇦', AUD: '🇦🇺', NZD: '🇳🇿', CNH: '🇨🇳', CNY: '🇨🇳' };
+    const hubEsc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    function hubSky(force) {
+        const cv = document.getElementById('hub-sky'); if (!cv || !document.getElementById('hub').classList.contains('active')) return;
+        const light = document.body.classList.contains('light-mode'), key = [cv.clientWidth, cv.clientHeight, light].join('|');
+        if (!force && key === HUB.skyKey) return;
+        HUB.skyKey = key;
+        try { hubDrawSkyline(cv, light); } catch (e) { console.warn('ville', e); }
+    }
+    (function () {
+        let rz = null;
+        window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => hubSky(false), 200); });
+        new MutationObserver(() => hubSky(false)).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+        // reflet du verre qui suit le pointeur ; un clic sur une tuile ouvre son module
+        document.addEventListener('pointermove', e => {
+            const t = e.target.closest && e.target.closest('#hub .glass'); if (!t) return;
+            const r = t.getBoundingClientRect(); t.style.setProperty('--mx', (e.clientX - r.left) + 'px'); t.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        }, { passive: true });
+        const go = t => { const v = t.dataset.view; if (v) { try { localStorage.setItem('fxmt_view', v); const w = document.getElementById('fxMacroFrame').contentWindow; if (w && typeof w.setView === 'function') w.setView(v); } catch (e) {} } openScreen(t.dataset.open); };
+        document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('#hub .tile[data-open]'); if (!t || e.target.closest('button, a')) return; go(t); });
+        document.addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const t = e.target.closest && e.target.closest('#hub .tile[data-open]'); if (!t || e.target !== t) return; e.preventDefault(); go(t); });
+    })();
+    const HUB_SESS = [['Sydney', 'Australia/Sydney', 8, 17], ['Tokyo', 'Asia/Tokyo', 9, 18], ['Londres', 'Europe/London', 8, 17], ['New York', 'America/New_York', 8, 17]];
+    function hubSessOpen(tz, a, b) {
+        try {
+            const p = new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', weekday: 'short', hour12: false }).formatToParts(new Date());
+            const g = t => (p.find(x => x.type === t) || {}).value, h = (+g('hour') % 24) + (+g('minute')) / 60;
+            return !['Sat', 'Sun'].includes(g('weekday')) && h >= a && h < b;
+        } catch (e) { return false; }
+    }
+    function hubTick() {
+        const now = new Date(), h = now.getHours(), u = auth && auth.currentUser;
+        const name = u && u.displayName ? ', ' + u.displayName.split(' ')[0] : '';
+        const el = id => document.getElementById(id);
+        if (!el('hub-greet')) return;
+        el('hub-greet').textContent = (h < 5 ? 'Bonne nuit' : h < 12 ? 'Bonjour' : h < 18 ? 'Bon après-midi' : 'Bonsoir') + name;
+        const ds = now.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); el('hub-date').textContent = ds.charAt(0).toUpperCase() + ds.slice(1);
+        el('hub-clock').textContent = now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+        el('hub-sess').innerHTML = HUB_SESS.map(([n, tz, a, b]) => { const on = hubSessOpen(tz, a, b); return '<span class="ses' + (on ? ' on' : '') + '" title="' + n + ' : ' + a + ' h – ' + b + ' h, heure locale' + (on ? ' · ouverte' : ' · fermée') + '"><i></i>' + n + '</span>'; }).join('');
+    }
+    function hubEnter(user) {
+        if (!user || !db) return;
+        if (!unsubTrades) { try { loadTrades(user.uid); loadJournals(user.uid); } catch (e) { console.warn('hub : compte', e); } }
+        HUB.skyKey = ''; requestAnimationFrame(() => hubSky(true));
+        hubTick(); clearInterval(HUB.clock); HUB.clock = setInterval(() => { if (document.getElementById('hub').classList.contains('active')) hubTick(); }, 30000);
+        renderHub();
+        if (Date.now() - HUB.xAt > 10 * 60e3) hubLoadExtras();
+    }
+    async function hubLoadExtras() {
+        HUB.xAt = Date.now();
+        const api = async path => { const r = await fetch(path, { cache: 'no-store' }); const j = await r.json(); if (!r.ok || !j || j.error) throw new Error((j && j.error) || 'HTTP ' + r.status); return j; };
+        const jobs = {
+            mc: async () => { const snap = await db.collection('macroCompass').get(); const list = []; let meta = null; snap.forEach(d => { if (d.id === '_meta') meta = d.data(); else list.push(d.data()); }); return { list, meta }; },
+            notes: async () => (await db.collection('macroNotes').orderBy('date', 'desc').limit(4).get()).docs.map(d => d.data()),
+            setups: async () => (await db.collection('fundSetups').orderBy('updatedAt', 'desc').limit(3).get()).docs.map(d => Object.assign({ id: d.id }, d.data())),
+            fg: async () => (await api('/api/feargreed')).fear_and_greed,
+            cal: async () => (await api('/api/calendar')).events || []
+        };
+        await Promise.all(Object.entries(jobs).map(async ([k, fn]) => {
+            try { HUB.x[k] = { v: await fn() }; } catch (e) { HUB.x[k] = { err: (e && e.message) || 'indisponible' }; }
+            try { renderHub(); } catch (e) { console.warn('hub', e); }
+        }));
+    }
+    const hubDay = t => String((t && (t.dateClose || t.dateOpen)) || '').slice(0, 10);
+    function hubAccount() {
+        if (!journals.length) return null;
+        const j = journals.find(x => x.id === activeJournalId) || journals[0];
+        const T = rawTrades.filter(t => (t.journalId || 'main') === j.id).slice().sort((a, b) => hubDay(a).localeCompare(hubDay(b)));
+        const start = j.capital || 0, net = T.reduce((a, t) => a + ptN(t.pnl), 0);
+        const now = new Date(), key = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        const today = key(now), mon = new Date(now); mon.setDate(now.getDate() - ((now.getDay() + 6) % 7)); const week = key(mon), month = today.slice(0, 7);
+        const sum = f => T.filter(f).reduce((a, t) => a + ptN(t.pnl), 0);
+        let bal = start, peak = start; const pts = [{ d: T.length ? hubDay(T[0]) : today, v: start, start: true }];
+        T.forEach(t => { bal += ptN(t.pnl); peak = Math.max(peak, bal); pts.push({ d: hubDay(t), v: bal, t }); });
+        const wins = T.filter(t => t.outcome === 'WIN').length, losses = T.filter(t => t.outcome === 'LOSS').length;
+        return { j, T, start, net, cur: start + net, pts, peak, dd: peak > 0 ? (start + net - peak) / peak * 100 : null,
+            month: sum(t => hubDay(t).slice(0, 7) === month), week: sum(t => hubDay(t) >= week), today: sum(t => hubDay(t) === today),
+            win: wins + losses ? wins / (wins + losses) * 100 : null, last: T[T.length - 1] || null };
+    }
+    const hubVs = v => /⬆|↑|▲|↗|\+/.test(v || '') ? ['▲', 'pos'] : /⬇|↓|▼|↘|−|-/.test(v || '') ? ['▼', 'neg'] : ['', ''];   // flèche vs semaine passée ; stable : rien
+    const hubSigned = v => (v > 0 ? '+' : v < 0 ? '−' : '') + '$' + ptNf0.format(Math.abs(Math.round(v)));
+    const hubCls = v => v > 0 ? 'pos' : v < 0 ? 'neg' : '';
+    const hubShortDay = d => { const x = ptDate(d); return x ? x.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }).replace('.', '') : '—'; };
+    function hubEquity(A) {
+        const box = document.getElementById('hub-eq'); if (!box) return;
+        if (A.pts.length < 2) { box.innerHTML = ''; return; }
+        const W = Math.max(280, box.clientWidth || 600), H = box.clientHeight || 128, m = { l: 6, r: 6, t: 10, b: 16 };
+        const vs = A.pts.map(p => p.v), lo = Math.min(...vs), hi = Math.max(...vs), pad = (hi - lo) * .12 || Math.abs(hi) * .05 || 1;
+        const n = A.pts.length, x = i => m.l + (W - m.l - m.r) * i / (n - 1), y = v => m.t + (H - m.t - m.b) * (1 - (v - (lo - pad)) / ((hi + pad) - (lo - pad)));
+        const up = A.cur >= A.start, col = up ? 'var(--g-pos)' : 'var(--g-neg)';
+        const line = A.pts.map((p, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(p.v).toFixed(1)).join(' ');
+        const area = line + ' L' + x(n - 1).toFixed(1) + ' ' + (H - m.b) + ' L' + x(0).toFixed(1) + ' ' + (H - m.b) + ' Z';
+        const gid = 'hubeq' + (up ? 'u' : 'd');
+        box.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="Courbe du solde du compte, trade après trade">'
+            + '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + col + '" stop-opacity=".32"/><stop offset="1" stop-color="' + col + '" stop-opacity="0"/></linearGradient></defs>'
+            + (A.start > 0 ? '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(A.start).toFixed(1) + '" y2="' + y(A.start).toFixed(1) + '" stroke="currentColor" stroke-opacity=".3" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>' : '')
+            + '<path d="' + area + '" fill="url(#' + gid + ')"/><path d="' + line + '" fill="none" stroke="' + col + '" stroke-width="2.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>'
+            + '<line class="hg" x1="0" x2="0" y1="' + m.t + '" y2="' + (H - m.b) + '" stroke="currentColor" stroke-opacity=".35" vector-effect="non-scaling-stroke" visibility="hidden"/>'
+            + '<text x="' + m.l + '" y="' + (H - 3) + '">' + hubShortDay(A.pts[0].d) + '</text><text x="' + (W - m.r) + '" y="' + (H - 3) + '" text-anchor="end">' + hubShortDay(A.pts[n - 1].d) + '</text></svg><div class="hub-tip" hidden></div>';
+        const svg = box.querySelector('svg'), tip = box.querySelector('.hub-tip'), hg = box.querySelector('.hg');
+        const move = e => {
+            const r = svg.getBoundingClientRect(), i = Math.max(0, Math.min(n - 1, Math.round((e.clientX - r.left) / r.width * (n - 1)))), p = A.pts[i];
+            hg.setAttribute('x1', x(i)); hg.setAttribute('x2', x(i)); hg.setAttribute('visibility', 'visible');
+            tip.innerHTML = '<b>$' + ptNf0.format(Math.round(p.v)) + '</b><br>' + (p.start ? 'capital de départ' : hubEsc(p.t.pair || '') + ' · ' + hubShortDay(p.d) + ' · <span class="' + hubCls(ptN(p.t.pnl)) + '">' + hubSigned(ptN(p.t.pnl)) + '</span>');
+            tip.hidden = false; tip.style.left = Math.max(70, Math.min(r.width - 70, x(i) / W * r.width)) + 'px'; tip.style.top = (y(p.v) / H * r.height) + 'px';
+        };
+        svg.addEventListener('pointermove', move); svg.addEventListener('pointerdown', move);
+        svg.addEventListener('pointerleave', () => { tip.hidden = true; hg.setAttribute('visibility', 'hidden'); });
+    }
+    function renderHub() {
+        const el = id => document.getElementById(id);
+        if (!el('hub-cap')) return;
+        // ── compte de trading ──
+        const A = hubAccount();
+        el('hub-jr').innerHTML = journals.length > 1 ? journals.map(j => '<button type="button" aria-pressed="' + (j.id === activeJournalId) + '" onclick="switchJournal(\'' + j.id + '\')">' + hubEsc(j.name) + '</button>').join('') : '';
+        if (!A) { el('hub-cap').textContent = '—'; el('hub-cap-d').textContent = 'Chargement du compte…'; el('hub-eq').innerHTML = ''; el('hub-stats').innerHTML = ''; el('hub-last').innerHTML = ''; }
+        else {
+            const hasCap = A.start > 0;
+            el('hub-cap-k').textContent = hasCap ? 'Capital actuel · ' + A.j.name : 'P&L cumulé · ' + A.j.name;
+            el('hub-cap').textContent = hasCap ? '$' + ptNf0.format(Math.round(A.cur)) : hubSigned(A.net);
+            el('hub-cap').className = 'acc-v' + (hasCap ? '' : ' ' + hubCls(A.net));
+            el('hub-cap-d').innerHTML = !A.T.length ? (hasCap ? 'Capital de départ $' + ptNf0.format(A.start) + ' · aucun trade enregistré pour l\'instant.' : 'Aucun trade enregistré. Ajoute ton capital de départ et tes trades dans le Performance Tracker.')
+                : hasCap ? '<b class="' + hubCls(A.net) + '">' + hubSigned(A.net) + ' · ' + (A.net >= 0 ? '+' : '−') + Math.abs(A.net / A.start * 100).toFixed(2).replace('.', ',') + ' %</b> depuis le départ ($' + ptNf0.format(A.start) + ')'
+                : 'Sur ' + A.T.length + ' trade' + (A.T.length > 1 ? 's' : '') + ' · ajoute ton capital de départ dans le Performance Tracker (onglet Trades) pour suivre ton solde.';
+            hubEquity(A);
+            const st = (l, v, c) => '<div class="acc-stat"><span>' + l + '</span><b class="' + (c || '') + '">' + v + '</b></div>';
+            el('hub-stats').innerHTML = A.T.length ? st('Aujourd\'hui', hubSigned(A.today), hubCls(A.today)) + st('Semaine', hubSigned(A.week), hubCls(A.week)) + st('Mois', hubSigned(A.month), hubCls(A.month))
+                + st('Win rate', A.win == null ? '—' : Math.round(A.win) + ' %') + st('Trades', String(A.T.length))
+                + (A.dd != null && A.start > 0 ? st('Drawdown', A.dd >= -0.005 ? '0 %' : '−' + Math.abs(A.dd).toFixed(1).replace('.', ',') + ' %', A.dd < -0.005 ? 'neg' : '') : st('Meilleur', A.T.length ? hubSigned(Math.max(...A.T.map(t => ptN(t.pnl)))) : '—')) : '';
+            const L = A.last;
+            el('hub-last').innerHTML = L ? 'Dernier trade : <b>' + hubEsc(L.pair || '—') + '</b>' + (L.direction ? ' ' + hubEsc(L.direction) : '') + ' · <span class="' + hubCls(ptN(L.pnl)) + '">' + hubSigned(ptN(L.pnl)) + '</span> · ' + hubShortDay(hubDay(L)) : '';
+        }
+        // ── Macro Compass ──
+        const mc = HUB.x.mc, fg = HUB.x.fg;
+        if (mc && mc.v) {
+            const list = mc.v.list.filter(c => !c.notCovered && c.score != null && c.score !== '').map(c => Object.assign({}, c, { score: +c.score, rank: c.rank == null || c.rank === '' ? 99 : +c.rank })).sort((a, b) => a.rank - b.rank || b.score - a.score);
+            const meta = mc.v.meta || {}, when = meta.sourceWeek || (meta.updatedAt ? 'mise à jour du ' + new Date(meta.updatedAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) : '');
+            el('hub-mc-sub').textContent = list.length ? 'Note sur 100 · ' + (when || 'dernière mise à jour') : '';
+            el('hub-mc').innerHTML = list.length ? list.map(c => { const s = Math.max(0, Math.min(100, c.score)), col = s >= 60 ? 'var(--g-pos)' : s <= 40 ? 'var(--g-neg)' : 'var(--g-mid)';
+                return '<div class="mc-r" title="' + hubEsc(c.biasLabel || '') + '"><span class="rk">' + (c.rank < 99 ? c.rank : '–') + '</span><span class="cd">' + (HUB_FLAG[c.code] || '') + ' ' + hubEsc(c.code) + '</span><span class="tr"><i style="width:' + s + '%;background:' + col + '"></i></span><span class="sc">' + s + '</span><span class="vs ' + hubVs(c.vsLastWeek)[1] + '" title="vs semaine passée">' + hubVs(c.vsLastWeek)[0] + '</span></div>'; }).join('')
+                : '<div class="tile-empty">Pas encore de notes publiées dans le Macro Compass.</div>';
+            const ext = list.length > 1 ? [['Plus forte', list[0]], ['Plus faible', list.slice().filter(c => c.rank < 99).pop() || list[list.length - 1]]] : [];
+            el('hub-mc-x').innerHTML = ext.map(([l, c]) => '<div class="mc-x"><span>' + l + '</span><b>' + (HUB_FLAG[c.code] || '') + ' ' + hubEsc(c.code) + ' · ' + hubEsc(String(c.biasLabel || '').replace(/^\S*[\u{1F300}-\u{1FAFF}\u2600-\u27BF]\S*\s*/u, '') || c.score + '/100') + '</b>' + (c.callout || c.driver ? '<p>' + hubEsc(String(c.callout || c.driver).slice(0, 140)) + '</p>' : '') + '</div>').join('');
+        } else if (mc && mc.err) el('hub-mc').innerHTML = '<div class="tile-empty">Notes indisponibles (' + hubEsc(mc.err) + ').</div>';
+        if (fg && fg.v && fg.v.score != null) {
+            const v = Math.round(+fg.v.score), lbl = { 'extreme fear': 'Peur extrême', fear: 'Peur', neutral: 'Neutre', greed: 'Avidité', 'extreme greed': 'Avidité extrême' }[String(fg.v.rating || '').toLowerCase()] || '';
+            el('hub-fg').innerHTML = '<span>Fear &amp; Greed</span><span class="gauge" role="img" aria-label="Fear and Greed ' + v + ' sur 100"><i style="left:' + v + '%"></i></span><span><b>' + v + '</b> ' + lbl + '</span>';
+        } else el('hub-fg').innerHTML = '';
+        // ── Daily FX ──
+        const nt = HUB.x.notes;
+        if (nt) el('hub-dfx').innerHTML = nt.err ? '<div class="tile-empty">Synthèses indisponibles (' + hubEsc(nt.err) + ').</div>' : !nt.v.length ? '<div class="tile-empty">Aucune synthèse pour le moment.</div>'
+            : nt.v.slice(0, 4).map(n => { const fig = [n.actual ? 'publié ' + n.actual : '', n.consensus ? 'consensus ' + n.consensus : ''].filter(Boolean).join(' · '), tags = (n.tags || []).slice(0, 3).join(' · ');
+                return '<div class="li"><span class="w"><b>' + hubShortDay(n.date) + '</b></span><span class="m"><b>' + hubEsc(n.event || 'Synthèse') + '</b><span>' + hubEsc(fig || tags || '—') + '</span></span><span></span></div>'; }).join('');
+        // ── Set-ups ──
+        const su = HUB.x.setups;
+        if (su) el('hub-set').innerHTML = su.err ? '<div class="tile-empty">Set-ups indisponibles (' + hubEsc(su.err) + ').</div>' : !su.v.length ? '<div class="tile-empty">Aucun set-up publié pour le moment.</div>'
+            : su.v.map(x => { const lab = (typeof FS_VERDICT_LABEL !== 'undefined' && FS_VERDICT_LABEL[x.verdict]) || (x.analysis ? 'Analysé' : 'À analyser'), dir = /short|vente|sell/i.test(x.dir || '') ? '↘ Vente' : /long|achat|buy/i.test(x.dir || '') ? '↗ Achat' : '';
+                return '<div class="li"><span class="w"><b>' + (x.updatedAt ? hubShortDay(new Date(x.updatedAt).toISOString().slice(0, 10)) : '—') + '</b></span><span class="m"><b>' + hubEsc(x.pair || 'Set-up') + '</b><span>' + hubEsc(dir || (x.notes || '').slice(0, 60) || '—') + '</span></span><span class="pill ' + (FS_VERDICT_LABEL && FS_VERDICT_LABEL[x.verdict] ? x.verdict : '') + '">' + hubEsc(lab) + '</span></div>'; }).join('');
+        // ── Agenda ──
+        const ca = HUB.x.cal;
+        if (ca) {
+            if (ca.err) el('hub-cal').innerHTML = '<div class="tile-empty">Calendrier indisponible (' + hubEsc(ca.err) + ').</div>';
+            else {
+                const now = Date.now() / 1000, up = ca.v.filter(e => e.impact === 'high' && e.t >= now - 1800).sort((a, b) => a.t - b.t).slice(0, 5);
+                el('hub-cal').innerHTML = !up.length ? '<div class="tile-empty">Pas d\'annonce forte dans les prochains jours.</div>' : up.map(e => { const d = new Date(e.t * 1000), same = d.toDateString() === new Date().toDateString();
+                    return '<div class="li"><span class="w"><b>' + (same ? 'Auj.' : d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric' }).replace('.', '')) + '</b>' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + '</span><span class="m"><b>' + (HUB_FLAG[e.ccy] || '') + ' ' + hubEsc(e.title) + '</b><span>' + hubEsc([e.forecast ? 'consensus ' + e.forecast : '', e.previous ? 'précédent ' + e.previous : ''].filter(Boolean).join(' · ') || e.ccy) + '</span></span><span></span></div>'; }).join('');
+            }
+        }
+    }
+
     function openScreen(id) {
         if (PROTECTED_SCREENS.includes(id) && !(auth && auth.currentUser && saUnlocked)) {
             if (auth && auth.currentUser) return showLockScreen(auth.currentUser);
@@ -6450,6 +6837,9 @@ Ce qui manque ou est daté.`;
         document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
         target.classList.add('active');
         window.scrollTo(0, 0);
+        if (id === 'hub' && auth && auth.currentUser) {
+            try { hubEnter(auth.currentUser); } catch (e) { console.error('Hub :', e); }
+        }
         if (id === 'fxdesk' && auth && auth.currentUser)
             showFxApp(auth.currentUser);
         if (id === 'setups' && auth && auth.currentUser)
@@ -6703,6 +7093,7 @@ Ce qui manque ou est daté.`;
         allTrades = rawTrades.filter(t => (t.journalId || 'main') === activeJournalId);
         renderJournalTabs();
         renderAll();
+        try { renderHub(); } catch (e) { console.warn('hub', e); }
     }
     async function saveTrade(trade) {
         const user = auth.currentUser;
@@ -9903,6 +10294,7 @@ Ce que les données ne permettent pas de conclure.`;
     function renderCapital() {
         const box = document.getElementById('cap-display'), grid = document.getElementById('cap-grid');
         if (!box || !grid) return;
+        try { renderHub(); } catch (e) {}
         if (!userCapital) { box.style.display = 'none'; return; }
         const net = allTrades.reduce((a, t) => a + ptN(t.pnl), 0);
         const cur = userCapital + net, ret = net / userCapital * 100;

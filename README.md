@@ -12,6 +12,16 @@ du HTML/CSS/JS pur, hébergeable n'importe où.
 
 ---
 
+## Accueil (hub)
+
+Après la connexion, une page d'accueil en **verre dépoli façon « liquid glass »** (flou et saturation de l'arrière-plan, liseré lumineux, reflet qui suit le pointeur) posée sur une **ville dessinée au canvas** : de nuit en thème sombre, au coucher du soleil en thème clair (redessinée au redimensionnement et au changement de thème, toujours la même ville).
+
+- **En-tête** : salutation selon l'heure, date, heure, sessions de marché ouvertes (Sydney, Tokyo, Londres, New York, heure locale de chaque place via `Intl`), réglages.
+- **Compte de trading** (Performance Tracker) : capital actuel = capital de départ du journal + P&L net des trades, gain depuis le départ en $ et en %, courbe du solde trade après trade (survol), P&L du jour / de la semaine / du mois, win rate, nombre de trades, drawdown depuis le plus haut, dernier trade ; bascule entre les journaux. Données en direct (`users/{uid}/trades`, `settings/journals`).
+- **FX Macro Compass** : force relative des devises (notes /100, `macroCompass`), Fear & Greed, devise la plus forte et la plus faible avec leur verdict.
+- **Daily FX** : dernières synthèses (`macroNotes`). **Set-ups fondamentaux** : derniers set-ups et verdict de l'IA (`fundSetups`). **Agenda** : prochaines annonces à fort impact (`/api/calendar`), un clic ouvre le calendrier du Compass.
+- Chaque tuile ouvre son module ; sur mobile, les tuiles s'empilent.
+
 ## Modules
 
 ### 🌍 FX Macro Compass

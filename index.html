@@ -228,30 +228,35 @@
        Fond : ville dessinée sur un canvas (nuit en sombre, coucher de soleil en clair).
        Panneaux : verre dépoli (flou + saturation), liseré lumineux, reflet qui suit le pointeur. */
     #hub {
-        --g-t: rgba(255, 255, 255, .96); --g-t2: rgba(232, 238, 255, .74); --g-t3: rgba(222, 230, 255, .54);
-        --g-bg: rgba(255, 255, 255, .085); --g-bg2: rgba(255, 255, 255, .03); --g-bd: rgba(255, 255, 255, .2);
-        --g-hi: rgba(255, 255, 255, .5); --g-sh: rgba(0, 0, 0, .45); --g-shine: rgba(255, 255, 255, .15);
-        --g-chip: rgba(255, 255, 255, .1); --g-chip-on: rgba(255, 255, 255, .26); --g-track: rgba(255, 255, 255, .12);
+        --g-t: rgba(255, 255, 255, .97); --g-t2: rgba(236, 241, 255, .86); --g-t3: rgba(228, 235, 255, .72);
+        --g-bg: rgba(255, 255, 255, .045); --g-bg2: rgba(255, 255, 255, .012); --g-bd: rgba(255, 255, 255, .26);
+        --g-hi: rgba(255, 255, 255, .55); --g-sh: rgba(0, 0, 0, .35); --g-shine: rgba(255, 255, 255, .13);
+        --g-chip: rgba(255, 255, 255, .07); --g-chip-on: rgba(255, 255, 255, .22); --g-track: rgba(255, 255, 255, .16);
+        --g-filter: blur(9px) saturate(160%) brightness(.66); --g-ts: 0 1px 2px rgba(0, 0, 0, .55);
         --g-pos: #4ade80; --g-neg: #fb7185; --g-mid: #fbbf24; --g-gold: #f5d060;
         position: relative; color: var(--g-t); background: #04050d
     }
     body.light-mode #hub {
-        --g-t: #0b1324; --g-t2: rgba(11, 19, 36, .74); --g-t3: rgba(11, 19, 36, .55);
-        --g-bg: rgba(255, 255, 255, .5); --g-bg2: rgba(255, 255, 255, .26); --g-bd: rgba(255, 255, 255, .65);
-        --g-hi: rgba(255, 255, 255, .95); --g-sh: rgba(24, 44, 84, .22); --g-shine: rgba(255, 255, 255, .55);
-        --g-chip: rgba(255, 255, 255, .45); --g-chip-on: rgba(255, 255, 255, .9); --g-track: rgba(11, 19, 36, .1);
+        --g-t: #0b1324; --g-t2: rgba(11, 19, 36, .82); --g-t3: rgba(11, 19, 36, .68);
+        --g-bg: rgba(255, 255, 255, .26); --g-bg2: rgba(255, 255, 255, .12); --g-bd: rgba(255, 255, 255, .7);
+        --g-hi: rgba(255, 255, 255, .95); --g-sh: rgba(24, 44, 84, .22); --g-shine: rgba(255, 255, 255, .4);
+        --g-chip: rgba(255, 255, 255, .3); --g-chip-on: rgba(255, 255, 255, .78); --g-track: rgba(11, 19, 36, .14);
+        --g-filter: blur(10px) saturate(150%) brightness(1.55) contrast(.82); --g-ts: 0 1px 1px rgba(255, 255, 255, .55);
         --g-pos: #047857; --g-neg: #be123c; --g-mid: #b45309; --g-gold: #8a5a00;
         background: #58779c
     }
-    #hub .hub-sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; display: block }
-    #hub .hub-veil { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(180deg, rgba(2, 4, 14, .35), rgba(2, 4, 14, 0) 28%, rgba(2, 4, 14, 0) 62%, rgba(2, 4, 14, .45)) }
-    body.light-mode #hub .hub-veil { background: linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, 0) 30%, rgba(20, 40, 70, 0) 60%, rgba(20, 40, 70, .25)) }
+    #hub .hub-sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; display: none }
+    #hub.no-photo .hub-sky { display: block }
+    #hub .hub-photo { position: fixed; inset: 0; z-index: 0; background: #0b1a3a url('hub-bg.webp') 46% 62% / cover no-repeat }
+    #hub.no-photo .hub-photo { display: none }
+    #hub .hub-veil { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(180deg, rgba(2, 6, 24, .3), rgba(2, 6, 24, 0) 26%, rgba(2, 6, 24, 0) 58%, rgba(2, 6, 24, .4)) }
+    body.light-mode #hub .hub-veil { background: linear-gradient(180deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, 0) 30%, rgba(20, 40, 70, 0) 62%, rgba(20, 40, 70, .2)) }
     #hub .hub-wrap { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; padding: 22px 26px 34px }
     #hub .glass {
         position: relative; isolation: isolate; border-radius: 26px;
         background: linear-gradient(150deg, var(--g-bg), var(--g-bg2));
-        -webkit-backdrop-filter: blur(26px) saturate(175%); backdrop-filter: blur(26px) saturate(175%);
-        border: 1px solid var(--g-bd);
+        -webkit-backdrop-filter: var(--g-filter); backdrop-filter: var(--g-filter);
+        border: 1px solid var(--g-bd); text-shadow: var(--g-ts);
         box-shadow: inset 0 1px 0 var(--g-hi), inset 0 -1px 0 rgba(255, 255, 255, .05), 0 26px 60px -18px var(--g-sh)
     }
     #hub .glass::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
@@ -268,6 +273,7 @@
     #hub .hub-emb { font-size: 20px; filter: drop-shadow(0 0 12px rgba(245, 208, 96, .55)) }
     #hub .hub-name { font-family: 'Cinzel', Georgia, serif; font-weight: 700; letter-spacing: .16em; font-size: 15px; text-transform: uppercase;
         background: linear-gradient(135deg, #b8860b, #f5d060 45%, #fff1b3 52%, #f5d060 60%, #b8860b); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent }
+    #hub .hub-name { filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .55)) }
     body.light-mode #hub .hub-name { background: linear-gradient(135deg, #6b4500, #a8740a 45%, #c8900a 55%, #6b4500); -webkit-background-clip: text; background-clip: text }
     #hub .hub-sess { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; justify-content: flex-end }
     #hub .ses { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; font-size: 11.5px; color: var(--g-t2); background: var(--g-chip); border: 1px solid var(--g-bd) }
@@ -357,8 +363,8 @@
     #hub .pill.fav { color: var(--g-pos); border-color: color-mix(in srgb, var(--g-pos) 45%, transparent) }
     #hub .pill.mit { color: var(--g-mid); border-color: color-mix(in srgb, var(--g-mid) 45%, transparent) }
     #hub .pill.def { color: var(--g-neg); border-color: color-mix(in srgb, var(--g-neg) 45%, transparent) }
-    #hub .hub-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 26px; font-size: 11.5px; color: var(--g-t3); text-shadow: 0 1px 8px rgba(0, 0, 0, .3) }
-    body.light-mode #hub .hub-foot { text-shadow: none; color: rgba(255, 255, 255, .85) }
+    #hub .hub-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 26px; font-size: 11.5px; color: rgba(255, 255, 255, .85); text-shadow: 0 1px 6px rgba(0, 0, 0, .7) }
+    body.light-mode #hub .hub-foot { text-shadow: 0 1px 6px rgba(0, 0, 0, .7); color: rgba(255, 255, 255, .92) }
 
     /* HUB */
     .hub-brand {
@@ -3783,6 +3789,7 @@
     <!-- ══════ HUB SPHINX ALLIANCE — panneaux « liquid glass » sur une ville la nuit (le jour en thème clair) ══════ -->
     <div id="hub" class="screen">
         <canvas class="hub-sky" id="hub-sky" aria-hidden="true"></canvas>
+        <div class="hub-photo" aria-hidden="true"></div>
         <div class="hub-veil" aria-hidden="true"></div>
         <div class="hub-wrap">
             <header class="glass hub-top">
@@ -6650,8 +6657,16 @@ Ce qui manque ou est daté.`;
     const HUB = { x: {}, xAt: 0, clock: null, skyKey: '' };
     const HUB_FLAG = { USD: '🇺🇸', EUR: '🇪🇺', GBP: '🇬🇧', JPY: '🇯🇵', CHF: '🇨🇭', CAD: '🇨🇦', AUD: '🇦🇺', NZD: '🇳🇿', CNH: '🇨🇳', CNY: '🇨🇳' };
     const hubEsc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    function hubPhoto() {
+        if (HUB.photo !== undefined) return;
+        HUB.photo = null;
+        const im = new Image();
+        im.onload = () => { HUB.photo = true; };
+        im.onerror = () => { HUB.photo = false; document.getElementById('hub').classList.add('no-photo'); HUB.skyKey = ''; hubSky(true); };
+        im.src = 'hub-bg.webp';
+    }
     function hubSky(force) {
-        const cv = document.getElementById('hub-sky'); if (!cv || !document.getElementById('hub').classList.contains('active')) return;
+        const cv = document.getElementById('hub-sky'); if (!cv || !document.getElementById('hub').classList.contains('active') || HUB.photo !== false) return;
         const light = document.body.classList.contains('light-mode'), key = [cv.clientWidth, cv.clientHeight, light].join('|');
         if (!force && key === HUB.skyKey) return;
         HUB.skyKey = key;
@@ -6691,7 +6706,7 @@ Ce qui manque ou est daté.`;
     function hubEnter(user) {
         if (!user || !db) return;
         if (!unsubTrades) { try { loadTrades(user.uid); loadJournals(user.uid); } catch (e) { console.warn('hub : compte', e); } }
-        HUB.skyKey = ''; requestAnimationFrame(() => hubSky(true));
+        hubPhoto(); HUB.skyKey = ''; requestAnimationFrame(() => hubSky(true));
         hubTick(); clearInterval(HUB.clock); HUB.clock = setInterval(() => { if (document.getElementById('hub').classList.contains('active')) hubTick(); }, 30000);
         renderHub();
         if (Date.now() - HUB.xAt > 10 * 60e3) hubLoadExtras();

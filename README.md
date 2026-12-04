@@ -14,7 +14,7 @@ du HTML/CSS/JS pur, hébergeable n'importe où.
 
 ## Accueil (hub)
 
-Après la connexion, une page d'accueil en **verre dépoli façon « liquid glass »** (flou et saturation de l'arrière-plan, liseré lumineux, reflet qui suit le pointeur) posée sur une **ville dessinée au canvas** : de nuit en thème sombre, au coucher du soleil en thème clair (redessinée au redimensionnement et au changement de thème, toujours la même ville).
+Après la connexion, une page d'accueil en **verre « liquid glass » transparent** (verre clair : léger flou, fond assombri derrière le verre en thème sombre ou éclairci en thème clair pour la lisibilité, liseré lumineux, reflet qui suit le pointeur) posée sur une **photo de ville au crépuscule** (`hub-bg.webp`, fixe pendant le défilement). Si la photo ne charge pas, une ville dessinée au canvas prend le relais (nuit en sombre, coucher de soleil en clair).
 
 - **En-tête** : salutation selon l'heure, date, heure, sessions de marché ouvertes (Sydney, Tokyo, Londres, New York, heure locale de chaque place via `Intl`), réglages.
 - **Compte de trading** (Performance Tracker) : capital actuel = capital de départ du journal + P&L net des trades, gain depuis le départ en $ et en %, courbe du solde trade après trade (survol), P&L du jour / de la semaine / du mois, win rate, nombre de trades, drawdown depuis le plus haut, dernier trade ; bascule entre les journaux. Données en direct (`users/{uid}/trades`, `settings/journals`).

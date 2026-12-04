@@ -14,13 +14,16 @@ du HTML/CSS/JS pur, hébergeable n'importe où.
 
 ## Accueil (hub)
 
-Après la connexion, une page d'accueil en **verre « liquid glass » transparent** (verre clair : léger flou, fond assombri derrière le verre en thème sombre ou éclairci en thème clair pour la lisibilité, liseré lumineux, reflet qui suit le pointeur) posée sur une **photo de ville au crépuscule** (`hub-bg.webp`, fixe pendant le défilement). Si la photo ne charge pas, une ville dessinée au canvas prend le relais (nuit en sombre, coucher de soleil en clair).
+Après la connexion, un tableau de bord **givré** : photo de **forêt enneigée** en fond (`hub-bg.webp`, fixe), voile bleu nuit, cartes en verre bleu-ardoise et accents bleu glacier (même palette quel que soit le thème du site). Si la photo ne charge pas, une ville dessinée au canvas prend le relais.
 
-- **En-tête** : salutation selon l'heure, date, heure, sessions de marché ouvertes (Sydney, Tokyo, Londres, New York, heure locale de chaque place via `Intl`), réglages.
-- **Compte de trading** (Performance Tracker) : capital actuel = capital de départ du journal + P&L net des trades, gain depuis le départ en $ et en %, courbe du solde trade après trade (survol), P&L du jour / de la semaine / du mois, win rate, nombre de trades, drawdown depuis le plus haut, dernier trade ; bascule entre les journaux. Données en direct (`users/{uid}/trades`, `settings/journals`).
-- **FX Macro Compass** : force relative des devises (notes /100, `macroCompass`), Fear & Greed, devise la plus forte et la plus faible avec leur verdict.
-- **Daily FX** : dernières synthèses (`macroNotes`). **Set-ups fondamentaux** : derniers set-ups et verdict de l'IA (`fundSetups`). **Agenda** : prochaines annonces à fort impact (`/api/calendar`), un clic ouvre le calendrier du Compass.
-- Chaque tuile ouvre son module ; sur mobile, les tuiles s'empilent.
+- **En-tête** : recherche (devises, paires, modules, synthèses Daily FX, set-ups ; flèches + Entrée), sessions de marché ouvertes (Sydney, Tokyo, Londres, New York), heure, **cloche** (nombre d'annonces fortes restantes aujourd'hui ; un clic ouvre la liste des prochaines), profil (Membre / Rédacteur) vers les réglages.
+- **Rail** à gauche : Accueil, Performance Tracker, Macro Compass, Daily FX, Set-ups, Calendrier, Réglages.
+- **Les devises posées sur le paysage** (`macroCompass`) : 9 points, la plus forte entourée d'une zone ; quatre calques — **Force** (note /100), **Biais**, **Taux** (taux directeur, `config/rateExpectations`), **Semaine** (vs semaine passée). Un clic : **ondulation** de petits cercles autour du point et ouverture d'une **vitre liquide transparente** (note, taux, verdict, driver, piliers, à surveiller, lien vers le Compass). Fermeture : ✕, Échap ou clic ailleurs ; sur mobile la vitre monte du bas.
+- **🔊** lit le point du jour à voix haute (synthèse vocale du navigateur : capital, mois en cours, prochaine annonce forte, devise la plus forte et la plus faible, Fear & Greed). **▶** ouvre Live TV.
+- **Compte de trading** (journal actif, bascule entre journaux) : capital actuel et % depuis le départ (courbe du solde), derniers trades (8 derniers en sucettes, nombre ce mois), P&L du mois (courbe cumulée, tendance vs mois précédent), win rate (jauge).
+- **Prochaine annonce forte** (`/api/calendar`) : titre, devise, heure, compte à rebours, consensus / précédent, et les annonces fortes de la semaine en segments (passées / prochaine).
+- **Fil de l'alliance** : dernières synthèses Daily FX et set-ups (verdict de l'IA), du plus récent au plus ancien.
+- **Paires tradées** (anneaux des 3 paires les plus tradées, en % des trades) et **P&L par mois** (barres 12 ou 6 mois, survol, mois en cours en surbrillance).
 
 ## Modules
 

@@ -224,15 +224,16 @@
     .theme-toggle-btn:hover {
         border-color: var(--fx-vl);
         color: var(--fx-vl)
-    }/* ══ HUB « GIVRE » ══════════════════════════════════════════════════
+    }
+    /* ══ HUB « GIVRE » ══════════════════════════════════════════════════
        Forêt enneigée en fond, voile bleu nuit ; cartes en verre bleu-ardoise, accents bleu glacier.
-       Même palette quel que soit le thème du site (l'accueil a sa propre identité). */
+       Sur ordinateur tout tient sur un écran ; à l'ouverture les cartes montent et les graphiques se dessinent. */
     #hub {
         --f-t: #eef5ff; --f-t2: rgba(214, 228, 246, .78); --f-t3: rgba(190, 208, 232, .56);
         --f-glass: rgba(18, 30, 46, .5); --f-glass2: rgba(28, 44, 64, .42); --f-bd: rgba(176, 204, 236, .17); --f-hi: rgba(255, 255, 255, .14);
         --f-in: rgba(255, 255, 255, .045); --f-in-bd: rgba(176, 204, 236, .12); --f-track: rgba(200, 222, 246, .13);
         --ice: #dcedff; --ice2: #9cc8f0; --ice3: #5e97d0; --f-pos: #a6ecc8; --f-neg: #ffadb8;
-        --g-gold: #f5d060; --rp: rgba(255, 255, 255, .95); --rp-glow: rgba(170, 215, 255, .75); --rp-edge: rgba(0, 20, 50, .35);
+        --rp: rgba(255, 255, 255, .95); --rp-glow: rgba(170, 215, 255, .75); --rp-edge: rgba(0, 20, 50, .35);
         position: relative; color: var(--f-t); background: #0c1726; font-family: 'Space Grotesk', system-ui, sans-serif
     }
     #hub .hub-sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; display: none }
@@ -244,20 +245,32 @@
     #hub .fg { background: linear-gradient(160deg, var(--f-glass2), var(--f-glass)); -webkit-backdrop-filter: blur(20px) saturate(140%); backdrop-filter: blur(20px) saturate(140%);
         border: 1px solid var(--f-bd); box-shadow: inset 0 1px 0 var(--f-hi), 0 18px 44px -16px rgba(0, 8, 20, .6) }
     @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { #hub .fg { background: rgba(18, 30, 46, .92) } }
-    #hub .fz { position: relative; z-index: 1; min-height: 100vh; min-height: 100dvh; display: grid; grid-template-columns: 60px minmax(0, 1fr) 372px;
-        grid-template-rows: auto minmax(330px, 1fr) auto; gap: 16px 18px; padding: 16px 20px 18px }
+    /* grille d'un écran : rail | paysage (2 colonnes en bas : paires, P&L par mois) | colonne de droite */
+    #hub .fz { position: relative; z-index: 1; height: 100vh; height: 100dvh; display: grid; overflow: hidden;
+        grid-template-columns: 60px minmax(0, .8fr) minmax(0, 1.2fr) clamp(330px, 27vw, 400px);
+        grid-template-rows: auto minmax(0, 1fr) auto clamp(176px, 26vh, 290px); gap: 14px 16px; padding: 14px 18px 16px }
+    #hub .fz-side, #hub .fz-bottom { display: contents }
+    #hub .fz-top { grid-column: 1 / -1; grid-row: 1 }
+    #hub .fz-rail { grid-column: 1; grid-row: 2 / 5 }
+    #hub .fz-map { grid-column: 2 / 4; grid-row: 2 / 4 }
+    #hub #hub-ov { grid-column: 4; grid-row: 2 }
+    #hub #hub-next { grid-column: 4; grid-row: 3 }
+    #hub #hub-pairs { grid-column: 2; grid-row: 4 }
+    #hub #hub-months { grid-column: 3; grid-row: 4 }
+    #hub .fz-feedc { grid-column: 4; grid-row: 4 }
     /* en-tête */
-    #hub .fz-top { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; min-width: 0 }
+    #hub .fz-top { display: flex; align-items: center; gap: 16px; min-width: 0; position: relative; z-index: 3 }
     #hub .fz-brand { display: flex; align-items: center; gap: 10px; flex: none }
-    #hub .fz-logo { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-size: 19px; color: #0c1726; background: linear-gradient(160deg, #eaf5ff, #9cc8f0) ; box-shadow: 0 6px 18px -6px rgba(150, 200, 255, .6) }
+    #hub .fz-logo { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-size: 19px; color: #0c1726; background: linear-gradient(160deg, #eaf5ff, #9cc8f0); box-shadow: 0 6px 18px -6px rgba(150, 200, 255, .6) }
     #hub .fz-name { font-family: 'Cinzel', Georgia, serif; font-weight: 700; font-size: 17px; letter-spacing: .08em; color: var(--f-t) }
-    #hub .fz-search { position: relative; flex: 1 1 360px; max-width: 460px; display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px; border-radius: 22px; color: var(--f-t3) }
+    #hub .fz-search { position: relative; flex: 1 1 360px; max-width: 460px; display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 16px; border-radius: 21px; color: var(--f-t3); transition: border-color .25s, background .25s }
     #hub .fz-search input { flex: 1; min-width: 0; background: none; border: 0; outline: none; color: var(--f-t); font: inherit; font-size: 13.5px }
     #hub .fz-search input::placeholder { color: var(--f-t3) }
     #hub .fz-search input::-webkit-search-cancel-button { filter: invert(1) opacity(.6) }
     #hub .fz-search:focus-within { border-color: rgba(190, 220, 250, .45) }
-    #hub .fz-results { position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 50; border-radius: 18px; padding: 6px; max-height: 60vh; overflow: auto; background: rgba(18, 30, 46, .86) }
-    #hub .fz-res { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 0; border-radius: 12px; background: none; color: var(--f-t); font: inherit; text-align: left; cursor: pointer }
+    #hub .fz-results { position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 50; border-radius: 18px; padding: 6px; max-height: 60vh; overflow: auto; background: rgba(18, 30, 46, .86); animation: hz-drop .25s cubic-bezier(.2, .8, .2, 1) }
+    @keyframes hz-drop { from { opacity: 0; transform: translateY(-6px) } }
+    #hub .fz-res { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 0; border-radius: 12px; background: none; color: var(--f-t); font: inherit; text-align: left; cursor: pointer; transition: background .15s }
     #hub .fz-res:hover, #hub .fz-res[aria-selected="true"] { background: rgba(255, 255, 255, .08) }
     #hub .fz-res i { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 13px; background: var(--f-in); border: 1px solid var(--f-in-bd) }
     #hub .fz-res b { display: block; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
@@ -269,108 +282,114 @@
     #hub .ses i { width: 6px; height: 6px; border-radius: 50%; background: var(--f-t3) }
     #hub .ses.on { color: var(--f-t) } #hub .ses.on i { background: var(--ice2); box-shadow: 0 0 0 3px rgba(156, 200, 240, .25) }
     #hub .fz-clock { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; padding: 0 4px }
-    #hub .fz-bell { position: relative; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 19px; color: var(--f-t); cursor: pointer }
-    #hub .fz-badge { position: absolute; top: 7px; right: 7px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 99px; font-size: 10px; font-weight: 700; line-height: 16px; text-align: center; color: #0c1726; background: var(--ice) }
-    #hub .fz-user { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 16px 0 6px; border-radius: 24px; color: var(--f-t); cursor: pointer; font: inherit; text-align: left }
+    #hub .fz-bell { position: relative; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-size: 19px; color: var(--f-t); cursor: pointer; transition: transform .25s cubic-bezier(.3, 1.4, .5, 1) }
+    #hub .fz-bell:hover { transform: scale(1.06) }
+    #hub .fz-badge { position: absolute; top: 6px; right: 6px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 99px; font-size: 10px; font-weight: 700; line-height: 16px; text-align: center; color: #0c1726; background: var(--ice) }
+    #hub .fz-user { display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 16px 0 5px; border-radius: 23px; color: var(--f-t); cursor: pointer; font: inherit; text-align: left }
     #hub .fz-av { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; color: #0c1726; background: linear-gradient(160deg, #f2f8ff, #b7d6f3) }
     #hub .fz-un b { display: block; font-size: 13.5px; font-weight: 600; max-width: 140px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
     #hub .fz-un span { display: block; font-size: 11px; color: var(--f-t3) }
     /* rail */
-    #hub .fz-rail { grid-column: 1; grid-row: 2 / 4; align-self: center; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 0; border-radius: 30px; width: 60px }
-    #hub .fz-rail button { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-size: 19px; color: var(--f-t2); background: none; border: 0; cursor: pointer; transition: background .2s, color .2s }
-    #hub .fz-rail button:hover { background: rgba(255, 255, 255, .08); color: var(--f-t) }
+    #hub .fz-rail { align-self: center; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 0; border-radius: 30px; width: 60px }
+    #hub .fz-rail button { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-size: 19px; color: var(--f-t2); background: none; border: 0; cursor: pointer; transition: background .2s, color .2s, transform .25s cubic-bezier(.3, 1.4, .5, 1) }
+    #hub .fz-rail button:hover { background: rgba(255, 255, 255, .08); color: var(--f-t); transform: scale(1.08) }
     #hub .fz-rail button.on { color: #0c1726; background: linear-gradient(160deg, #eaf5ff, #9cc8f0); box-shadow: 0 6px 18px -6px rgba(150, 200, 255, .7) }
     #hub .fz-rail-sep { width: 22px; height: 1px; background: var(--f-bd); margin: 4px 0 }
-    /* paysage : devises */
-    #hub .fz-map { grid-column: 2; grid-row: 2; position: relative; min-height: 330px }
+    /* paysage libre (un clic : ondulation) */
+    #hub .fz-map { position: relative; min-height: 0 }
     #hub .fz-hello { position: absolute; left: 4px; top: 0; z-index: 2; display: flex; align-items: baseline; gap: 10px; text-shadow: 0 1px 10px rgba(0, 10, 25, .7) }
     #hub .fz-hello b { font-size: 22px; font-weight: 600; letter-spacing: -.01em }
     #hub .fz-hello span { font-size: 13px; color: var(--f-t2) }
-    #hub .fz-zone { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible }
-    #hub .fz-marks { position: absolute; inset: 0 }
-    #hub .mk { position: absolute; left: var(--x); top: var(--y); translate: -50% -100%; display: flex; flex-direction: column; align-items: center; gap: 0; padding: 0; border: 0; background: none; color: var(--f-t); font: inherit; cursor: pointer }
-    #hub .mk-l { display: flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px; font-size: 12.5px; white-space: nowrap; background: rgba(16, 28, 44, .52); border: 1px solid var(--f-bd); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: background .2s, border-color .2s }
-    #hub .mk-l i { width: 6px; height: 6px; border-radius: 50%; background: var(--ice2) }
-    #hub .mk-l b { font-weight: 600 } #hub .mk-l span { color: var(--f-t2) }
-    #hub .mk-s { width: 1px; height: 16px; background: linear-gradient(rgba(220, 236, 255, .7), rgba(220, 236, 255, .2)) }
-    #hub .mk-d { width: 12px; height: 12px; border-radius: 50%; border: 2px solid rgba(235, 245, 255, .9); background: rgba(16, 28, 44, .5); box-shadow: 0 0 0 4px rgba(200, 225, 255, .12); translate: 0 6px }
-    #hub .mk:hover .mk-l, #hub .mk[aria-expanded="true"] .mk-l { background: rgba(220, 236, 255, .2); border-color: rgba(220, 236, 255, .5) }
-    #hub .mk:focus-visible { outline: none } #hub .mk:focus-visible .mk-l { box-shadow: 0 0 0 2px var(--ice) }
-    #hub .mk.top .mk-l { background: rgba(236, 245, 255, .92); color: #0c1726; border-color: transparent } #hub .mk.top .mk-l span { color: #31465f } #hub .mk.top .mk-l i { background: #2f6fb0 }
-    #hub .mk.up .mk-l i { background: var(--f-pos) } #hub .mk.dn .mk-l i { background: var(--f-neg) }
-    /* commandes au centre */
-    #hub .fz-ctrl { position: absolute; left: 63%; top: 50%; translate: -50% -50%; z-index: 2; display: flex; align-items: center; gap: 22px }
-    #hub .fz-orbs { display: flex; flex-direction: column; align-items: center; gap: 18px }
-    #hub .fz-orb { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; font-size: 34px; color: var(--f-t); cursor: pointer;
-        background: radial-gradient(circle at 35% 30%, rgba(60, 84, 112, .55), rgba(14, 24, 38, .72)); border: 1.5px solid rgba(190, 220, 250, .32);
-        -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: inset 0 1px 1px rgba(255, 255, 255, .25), 0 0 0 6px rgba(150, 200, 255, .06), 0 20px 40px -14px rgba(0, 8, 20, .8); transition: transform .25s cubic-bezier(.3, 1.4, .5, 1) }
-    #hub .fz-orb.big { width: 150px; height: 150px; font-size: 54px }
-    #hub .fz-orb:hover { transform: scale(1.05) } #hub .fz-orb.on { box-shadow: inset 0 1px 1px rgba(255, 255, 255, .25), 0 0 0 6px rgba(156, 200, 240, .35), 0 20px 40px -14px rgba(0, 8, 20, .8) }
-    #hub .fz-layers { display: flex; flex-direction: column; gap: 10px }
-    #hub .fz-layers button { padding: 9px 16px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 500; color: var(--f-t); cursor: pointer; background: rgba(16, 28, 44, .6); border: 1px solid var(--f-bd); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px) }
-    #hub .fz-layers button[aria-pressed="true"] { color: #0c1726; background: linear-gradient(160deg, #eef7ff, #b4d6f5); border-color: transparent; box-shadow: 0 6px 18px -8px rgba(160, 210, 255, .8) }
     /* cartes */
-    #hub .fz-side { grid-column: 3; grid-row: 2 / 4; display: flex; flex-direction: column; gap: 16px; min-height: 0 }
-    #hub .fz-bottom { grid-column: 2; grid-row: 3; display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); gap: 16px; min-width: 0 }
-    #hub .fz-card { border-radius: 22px; padding: 16px 16px 16px; min-width: 0 }
-    #hub .fz-ch { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; min-width: 0 }
-    #hub .fz-ch h2 { font-size: 17px; font-weight: 600; letter-spacing: -.01em; margin-right: auto; white-space: nowrap }
-    #hub .fz-ch small { display: block; font-size: 11.5px; color: var(--f-t3); font-weight: 400; margin-top: 2px }
-    #hub .fz-sq { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 16px; color: var(--f-t); cursor: pointer; background: var(--f-in); border: 1px solid var(--f-in-bd); flex: none }
-    #hub .fz-sq:hover, #hub .fz-pill:hover { background: rgba(255, 255, 255, .1) }
-    #hub .fz-pill { height: 34px; padding: 0 12px; border-radius: 17px; display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 12px; color: var(--f-t); cursor: pointer; background: var(--f-in); border: 1px solid var(--f-in-bd); flex: none }
-    #hub .fz-link { font: inherit; font-size: 12px; color: var(--f-t3); background: none; border: 0; cursor: pointer } #hub .fz-link:hover { color: var(--f-t) }
-    #hub .fz-jr { display: flex; gap: 4px } #hub .fz-jr:empty { display: none }
-    #hub .fz-jr button { height: 28px; padding: 0 10px; border-radius: 14px; font: inherit; font-size: 11px; color: var(--f-t2); cursor: pointer; background: none; border: 1px solid var(--f-in-bd) }
+    #hub .fz-card { border-radius: 22px; padding: 14px 16px; min-width: 0; min-height: 0; display: flex; flex-direction: column; transition: border-color .35s, box-shadow .35s }
+    #hub .fz-card:hover { border-color: rgba(190, 220, 250, .3) }
+    #hub .fz-ch { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; min-width: 0; flex: none }
+    #hub .fz-ch h2 { font-size: 16.5px; font-weight: 600; letter-spacing: -.01em; margin-right: auto; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis }
+    #hub .fz-ch small { display: block; font-size: 11.5px; color: var(--f-t3); font-weight: 400; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+    #hub .fz-ch > div:first-child { min-width: 0; margin-right: auto }
+    #hub .fz-sq { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; font-size: 16px; color: var(--f-t); cursor: pointer; background: var(--f-in); border: 1px solid var(--f-in-bd); flex: none; transition: background .2s, transform .25s cubic-bezier(.3, 1.4, .5, 1) }
+    #hub .fz-sq:hover, #hub .fz-pill:hover { background: rgba(255, 255, 255, .1) } #hub .fz-sq:hover { transform: scale(1.06) }
+    #hub .fz-pill { height: 32px; padding: 0 12px; border-radius: 16px; display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 12px; color: var(--f-t); cursor: pointer; background: var(--f-in); border: 1px solid var(--f-in-bd); flex: none; transition: background .2s }
+    #hub .fz-link { font: inherit; font-size: 12px; color: var(--f-t3); background: none; border: 0; cursor: pointer; transition: color .2s } #hub .fz-link:hover { color: var(--f-t) }
+    #hub .fz-jr { display: flex; gap: 4px; min-width: 0; overflow-x: auto; scrollbar-width: none } #hub .fz-jr::-webkit-scrollbar { display: none } #hub .fz-jr:empty { display: none }
+    #hub .fz-jr button { flex: none; white-space: nowrap; height: 28px; padding: 0 10px; border-radius: 14px; font: inherit; font-size: 11px; color: var(--f-t2); cursor: pointer; background: none; border: 1px solid var(--f-in-bd); transition: background .25s, color .25s }
     #hub .fz-jr button[aria-pressed="true"] { color: #0c1726; background: var(--ice); border-color: transparent }
     #hub .fz-empty { font-size: 12.5px; color: var(--f-t3); line-height: 1.55; padding: 4px 2px }
-    #hub .fz-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
-    #hub .fz-kpi { border-radius: 16px; padding: 11px 12px 8px; background: var(--f-in); border: 1px solid var(--f-in-bd); min-width: 0; display: flex; flex-direction: column }
-    #hub .fz-kpi-h { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: var(--f-t2) }
+    /* compte : 4 indicateurs */
+    #hub .fz-kpis { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 10px }
+    #hub .fz-kpis > .fz-empty { grid-column: 1 / -1 }
+    #hub .fz-kpi { border-radius: 16px; padding: 10px 12px 8px; background: var(--f-in); border: 1px solid var(--f-in-bd); min-width: 0; min-height: 0; display: flex; flex-direction: column; transition: background .25s, transform .35s cubic-bezier(.2, .8, .2, 1) }
+    #hub .fz-kpi:hover { background: rgba(255, 255, 255, .075); transform: translateY(-2px) }
+    #hub .fz-kpi-h { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: var(--f-t2); flex: none }
     #hub .fz-kpi-h i { font-size: 14px; color: var(--f-t3) }
-    #hub .fz-kpi-v { display: flex; align-items: center; gap: 8px; margin-top: 4px; min-width: 0 }
-    #hub .fz-kpi-v b { font-size: 24px; font-weight: 500; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap }
-    #hub .fz-kpi-v b small { font-size: 13px; color: var(--f-t2); font-weight: 400; margin-left: 3px }
+    #hub .fz-kpi-v { display: flex; align-items: center; gap: 8px; margin-top: 3px; min-width: 0; flex: none }
+    #hub .fz-kpi-v b { font-size: 22px; font-weight: 500; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap }
+    #hub .fz-kpi-v b small { font-size: 12.5px; color: var(--f-t2); font-weight: 400; margin-left: 3px }
     #hub .fz-tag { font-size: 10.5px; padding: 3px 8px; border-radius: 99px; white-space: nowrap; color: var(--ice); background: rgba(120, 170, 225, .18); border: 1px solid rgba(160, 200, 240, .22) }
     #hub .fz-tag.neg { color: var(--f-neg); background: rgba(255, 140, 160, .12); border-color: rgba(255, 160, 175, .22) }
-    #hub .fz-kpi svg { display: block; width: 100%; height: 62px; margin-top: 6px; overflow: visible }
+    #hub .fz-kpi-g { position: relative; flex: 1; min-height: 24px; margin-top: 4px }
+    #hub .fz-kpi-g svg, #hub .fz-bars svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; display: block }
     #hub .fz-kpi text { font-size: 9px; fill: var(--f-t3); font-family: 'Space Grotesk', sans-serif }
+    /* agenda */
     #hub .fz-wo-k { font-size: 11.5px; color: var(--f-t3) }
-    #hub .fz-wo-t { font-size: 16px; font-weight: 600; margin-top: 3px; line-height: 1.3 }
+    #hub .fz-wo-t { font-size: 15.5px; font-weight: 600; margin-top: 3px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+    #hub .fz-wo-s { font-size: 11.5px; color: var(--f-t3); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
     #hub .fz-wo-h { display: flex; align-items: flex-start; gap: 10px }
     #hub .fz-wo-h > div:first-child { flex: 1; min-width: 0 }
     #hub .fz-lead { display: flex; align-items: center; gap: 8px; flex: none; font-size: 11px; color: var(--f-t3); line-height: 1.25 }
     #hub .fz-lead b { display: block; font-size: 13px; color: var(--f-t); font-weight: 600 }
-    #hub .fz-flag { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 17px; background: rgba(236, 245, 255, .9) }
-    #hub .fz-seg-l { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--f-t2); margin: 14px 0 6px }
+    #hub .fz-flag { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 17px; background: rgba(236, 245, 255, .9); flex: none }
+    #hub .fz-seg-l { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--f-t2); margin: 10px 0 5px }
     #hub .fz-segs { display: flex; gap: 6px }
-    #hub .fz-segs i { flex: 1; height: 30px; border-radius: 9px; background: var(--f-track); border: 1px solid var(--f-in-bd) }
+    #hub .fz-segs i { flex: 1; height: 24px; border-radius: 8px; background: var(--f-track); border: 1px solid var(--f-in-bd) }
     #hub .fz-segs i.done { background: linear-gradient(180deg, #e8f4ff, #8fbfeb); border-color: transparent; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8) }
     #hub .fz-segs i.next { background: rgba(156, 200, 240, .3); border-color: rgba(190, 220, 250, .55); animation: fz-blink 2s ease-in-out infinite }
     @keyframes fz-blink { 50% { background: rgba(156, 200, 240, .5) } }
-    #hub .fz-wo-f { font-size: 11.5px; color: var(--f-t3); margin-top: 8px }
-    #hub .fz-feedc { flex: 1; min-height: 0; display: flex; flex-direction: column }
-    #hub .fz-feed { display: flex; flex-direction: column; gap: 2px; overflow: auto; min-height: 0 }
-    #hub .fz-fi { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 7px 4px; border-radius: 12px; cursor: pointer; border: 0; background: none; color: var(--f-t); font: inherit; text-align: left; width: 100% }
-    #hub .fz-fi:hover { background: rgba(255, 255, 255, .05) }
-    #hub .fz-fi .av { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 11.5px; font-weight: 700; color: #1d3550; background: linear-gradient(160deg, #f4f9ff, #c3dcf4) }
-    #hub .fz-fi b { display: block; font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+    /* fil */
+    #hub .fz-feed { position: relative; flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 2px }
+    #hub .fz-fi { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 6px 4px; border-radius: 12px; cursor: pointer; border: 0; background: none; color: var(--f-t); font: inherit; text-align: left; width: 100%; flex: none; transition: background .2s, transform .3s cubic-bezier(.2, .8, .2, 1) }
+    #hub .fz-fi[hidden] { display: none }
+    #hub .fz-fi:hover { background: rgba(255, 255, 255, .06); transform: translateX(2px) }
+    #hub .fz-fi .av { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #1d3550; background: linear-gradient(160deg, #f4f9ff, #c3dcf4) }
+    #hub .fz-fi b { display: block; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
     #hub .fz-fi span { display: block; font-size: 11.5px; color: var(--f-t3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
     #hub .fz-fi em { font-style: normal; font-size: 11px; color: var(--f-t3); align-self: start; padding-top: 3px }
-    #hub .fz-donut { display: grid; grid-template-columns: 150px minmax(0, 1fr); align-items: center; gap: 14px }
-    #hub .fz-donut svg { width: 150px; height: 150px; display: block }
+    /* paires tradées */
+    #hub .fz-donut { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; gap: 16px }
+    #hub .fz-donut svg { display: block; flex: none }
     #hub .fz-donut text { fill: var(--f-t); font-family: 'Space Grotesk', sans-serif }
-    #hub .fz-leg { display: flex; flex-direction: column; gap: 9px }
-    #hub .fz-leg div { font-size: 12px; color: var(--f-t2); display: flex; flex-direction: column }
-    #hub .fz-leg div::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--c); display: inline-block; margin-right: 6px; translate: 0 10px }
-    #hub .fz-leg b { font-size: 19px; font-weight: 500; color: var(--f-t); padding-left: 12px; font-variant-numeric: tabular-nums }
-    #hub .fz-leg span { padding-left: 12px; margin-top: -14px }
-    #hub .fz-bars { position: relative }
-    #hub .fz-bars svg { display: block; width: 100%; height: 170px; overflow: visible }
+    #hub .fz-leg { flex: 1; display: flex; flex-direction: column; gap: 7px; min-width: 0; max-width: 190px }
+    #hub .fz-leg div { font-size: 12px; color: var(--f-t2); display: grid; grid-template-columns: 8px minmax(0, 1fr) auto; column-gap: 8px; align-items: center }
+    #hub .fz-leg div::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--c) }
+    #hub .fz-leg span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+    #hub .fz-leg b { font-size: 17px; font-weight: 500; color: var(--f-t); font-variant-numeric: tabular-nums; line-height: 1.15 }
+    /* P&L par mois */
+    #hub .fz-bars { position: relative; flex: 1; min-height: 0 }
     #hub .fz-bars text { font-size: 9.5px; fill: var(--f-t3); font-family: 'Space Grotesk', sans-serif }
+    #hub .fz-bars .hz-hit { cursor: default }
     #hub .fz-tip { position: absolute; z-index: 5; pointer-events: none; transform: translate(-50%, -118%); padding: 6px 9px; border-radius: 10px; font-size: 11.5px; line-height: 1.4; white-space: nowrap; color: var(--f-t); background: rgba(16, 28, 44, .88); border: 1px solid var(--f-bd) }
     #hub .pos { color: var(--f-pos) } #hub .neg { color: var(--f-neg) }
-    /* vitre liquide transparente (fiche d'une devise, annonces de la cloche) */
+    /* ── ouverture : cartes qui montent, photo qui se pose, graphiques qui se dessinent ── */
+    @keyframes hz-rise { from { opacity: 0; transform: translateY(24px) scale(.97) } }
+    @keyframes hz-photo { from { opacity: 0; transform: scale(1.09) } }
+    @keyframes hz-draw { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+    @keyframes hz-fade { from { opacity: 0 } }
+    @keyframes hz-grow { from { transform: scaleY(0) } }
+    @keyframes hz-pop { from { opacity: 0; transform: scale(0) } }
+    @keyframes hz-seg { from { opacity: .2; transform: scaleX(0) } }
+    @keyframes hz-item { from { opacity: 0; transform: translateX(18px) } }
+    #hub.intro .hub-photo { animation: hz-photo 1.9s cubic-bezier(.2, .7, .2, 1) backwards }
+    #hub.intro .hz-in { animation: hz-rise .9s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(var(--d, 0) * 90ms + 120ms) }
+    #hub .hz-draw { stroke-dasharray: 1 1 }
+    #hub .hz-grow { transform-box: fill-box; transform-origin: 50% 100% } #hub .hz-grow.dn { transform-origin: 50% 0 }
+    #hub .hz-pop { transform-box: fill-box; transform-origin: center }
+    #hub .hz-a .hz-draw { animation: hz-draw 1.4s cubic-bezier(.55, .05, .2, 1) backwards; animation-delay: calc(var(--d, 0) * 90ms + .5s + var(--k, 0) * 90ms) }
+    #hub .hz-a .hz-fade { animation: hz-fade 1.1s ease backwards; animation-delay: calc(var(--d, 0) * 90ms + 1.1s) }
+    #hub .hz-a .hz-grow { animation: hz-grow .9s cubic-bezier(.3, 1.3, .5, 1) backwards; animation-delay: calc(var(--d, 0) * 90ms + .5s + var(--k, 0) * 55ms) }
+    #hub .hz-a .hz-pop { animation: hz-pop .55s cubic-bezier(.3, 1.6, .5, 1) backwards; animation-delay: calc(var(--d, 0) * 90ms + .8s + var(--k, 0) * 55ms) }
+    #hub .hz-a .hz-seg { transform-origin: left center; animation: hz-seg .7s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(var(--d, 0) * 90ms + .5s + var(--k, 0) * 80ms) }
+    #hub .hz-a .hz-item { animation: hz-item .7s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(var(--d, 0) * 90ms + .45s + var(--k, 0) * 80ms) }
+    /* vitre liquide transparente (fiche d'une devise trouvée par la recherche, annonces de la cloche) */
     #hub .fz-win { position: fixed; z-index: 60; left: 0; top: 0; width: min(390px, calc(100vw - 24px)); max-height: calc(100dvh - 40px); overflow-y: auto; overscroll-behavior: contain; padding: 18px; border-radius: 28px;
         color: var(--f-t); background: linear-gradient(160deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .02)); -webkit-backdrop-filter: blur(7px) saturate(150%) brightness(.78); backdrop-filter: blur(7px) saturate(150%) brightness(.78);
         border: 1px solid rgba(235, 245, 255, .42); box-shadow: inset 0 1px 1px rgba(255, 255, 255, .55), inset 0 -10px 30px rgba(255, 255, 255, .05), 0 30px 70px -20px rgba(0, 8, 20, .7); text-shadow: 0 1px 2px rgba(0, 10, 25, .6); transform-origin: var(--ox, 50%) var(--oy, 50%) }
@@ -394,7 +413,7 @@
     #hub .fw-go button { height: 36px; padding: 0 14px; border-radius: 18px; font: inherit; font-size: 12.5px; cursor: pointer; color: #0c1726; background: linear-gradient(160deg, #eef7ff, #b4d6f5); border: 0; text-shadow: none }
     #hub .fw-ev { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 10px; padding: 8px 0; border-top: 1px solid rgba(235, 245, 255, .15); font-size: 12px; color: var(--f-t2) }
     #hub .fw-ev b { display: block; color: var(--f-t); font-size: 13px }
-    /* ondulation au clic */
+    /* ondulation au clic sur le paysage */
     #hub .hub-ripples { position: fixed; inset: 0; pointer-events: none; z-index: 70 }
     #hub .rp { position: absolute; width: 0; height: 0 }
     #hub .rp i { position: absolute; left: -60px; top: -60px; width: 120px; height: 120px; border-radius: 50%; border: 1.5px solid var(--rp); box-shadow: 0 0 14px var(--rp-glow), inset 0 0 10px var(--rp-glow), 0 0 0 1px var(--rp-edge); opacity: 0; animation: rp-ring 1.15s cubic-bezier(.2, .7, .3, 1) forwards }
@@ -402,26 +421,39 @@
     @keyframes rp-ring { 0% { transform: scale(.05); opacity: .95 } 100% { transform: scale(1.3); opacity: 0 } }
     #hub .rp b { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--rp); background: rgba(255, 255, 255, .18); box-shadow: 0 0 6px var(--rp-glow), 0 0 0 1px var(--rp-edge); opacity: 0; animation: rp-drop .95s cubic-bezier(.15, .8, .3, 1) forwards; animation-delay: .05s }
     @keyframes rp-drop { 0% { transform: rotate(var(--a)) translateX(8px) scale(1.1); opacity: 1 } 100% { transform: rotate(var(--a)) translateX(var(--d)) scale(.35); opacity: 0 } }
-    @media (prefers-reduced-motion: reduce) { #hub .fz-win.in, #hub .fz-win.out, #hub .fz-segs i.next { animation: none } #hub .rp { display: none } }
-    /* tablette */
-    @media (max-width: 1180px) {
-        #hub .fz { grid-template-columns: 56px minmax(0, 1fr); grid-template-rows: auto minmax(380px, 52vh) auto auto }
-        #hub .fz-rail { grid-row: 2 / 5; align-self: start; width: 56px }
-        #hub .fz-side { grid-column: 2; grid-row: 3; display: grid; grid-template-columns: 1fr 1fr; align-items: start }
-        #hub .fz-side > #hub-ov { grid-row: span 2 } #hub .fz-feedc { max-height: 320px }
-        #hub .fz-bottom { grid-column: 2; grid-row: 4 } #hub .fz-sess { display: none }
+    @media (prefers-reduced-motion: reduce) {
+        #hub .fz-win.in, #hub .fz-win.out, #hub .fz-segs i.next, #hub.intro .hz-in, #hub.intro .hub-photo, #hub .hz-a * , #hub .fz-results { animation: none !important }
+        #hub .rp { display: none }
     }
-    /* téléphone */
-    @media (max-width: 760px) {
-        #hub .fz { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(440px, 62vh) auto auto; padding: 12px 12px 18px; gap: 12px }
-        #hub .fz-top { flex-wrap: wrap; gap: 10px } #hub .fz-search { order: 3; flex-basis: 100%; max-width: none } #hub .fz-clock, #hub .fz-un { display: none } #hub .fz-user { padding: 0 6px }
-        #hub .fz-rail { grid-column: 1; grid-row: 2; flex-direction: row; width: auto; justify-content: space-around; padding: 6px 10px; align-self: stretch }
+    /* écran peu haut : indicateurs plus compacts pour laisser de la place aux courbes */
+    @media (min-width: 901px) and (max-height: 799px) {
+        #hub .fz-card { padding: 12px 14px } #hub .fz-ch { margin-bottom: 8px } #hub .fz-kpis { gap: 8px }
+        #hub .fz-kpi { padding: 7px 10px 5px } #hub .fz-kpi-v { margin-top: 0 } #hub .fz-kpi-v b { font-size: 18px } #hub .fz-tag { font-size: 10px; padding: 2px 6px }
+        #hub .fz-segs i { height: 20px }
+    }
+    @media (min-width: 901px) and (max-height: 679px) { #hub .fz { grid-template-rows: auto minmax(0, 1fr) auto 158px; gap: 12px 16px; padding: 12px 18px 12px } #hub .fz-kpi-h i { display: none } }
+    @media (max-width: 1180px) { #hub .fz-sess { display: none } }
+    /* tablette étroite et téléphone : les cartes s'empilent (défilement) */
+    @media (max-width: 900px), (max-height: 599px) {
+        #hub .fz { height: auto; min-height: 100vh; min-height: 100dvh; overflow: visible; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; padding: 12px 12px 18px; gap: 12px }
+        #hub .fz-top, #hub .fz-rail, #hub .fz-map, #hub .fz-side, #hub .fz-bottom { grid-column: 1; grid-row: auto }
+        #hub .fz-top { flex-wrap: wrap; gap: 10px } #hub .fz-search { order: 3; flex-basis: 100%; max-width: none } #hub .fz-clock, #hub .fz-un { display: none } #hub .fz-user { padding: 0 5px }
+        #hub .fz-rail { flex-direction: row; width: auto; justify-content: space-around; padding: 6px 10px; align-self: stretch }
         #hub .fz-rail-sep { width: 1px; height: 22px; margin: 0 2px }
-        #hub .fz-map { grid-column: 1; grid-row: 3 } #hub .fz-side { grid-column: 1; grid-row: 4; display: flex } #hub .fz-bottom { grid-column: 1; grid-row: 5; grid-template-columns: minmax(0, 1fr) }
-        #hub .fz-ctrl { left: 50%; top: 56%; gap: 12px } #hub .fz-orb { width: 66px; height: 66px; font-size: 24px } #hub .fz-orb.big { width: 96px; height: 96px; font-size: 36px }
-        #hub .fz-layers button { padding: 7px 12px; font-size: 12px } #hub .mk-l { padding: 5px 9px; font-size: 11.5px } #hub .mk-l span { display: none } #hub .mk.top .mk-l span { display: inline } #hub .mk.top .mk-l .mk-pf { display: none }
-        #hub .fz-marks, #hub .fz-zone { top: 48px; height: calc(100% - 48px) }
-        #hub .fz-donut { grid-template-columns: 120px minmax(0, 1fr) } #hub .fz-donut svg { width: 120px; height: 120px }
+        #hub .fz-map { min-height: 0 } #hub .fz-hello { position: static; padding: 4px 4px 0 }
+        #hub .fz-side { display: flex; flex-direction: column; gap: 12px } #hub .fz-bottom { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px }
+        #hub #hub-ov, #hub #hub-next, #hub .fz-feedc, #hub #hub-pairs, #hub #hub-months { grid-column: auto; grid-row: auto }
+        #hub .fz-kpis { flex: none; grid-template-rows: auto auto }
+        #hub .fz-kpi-g { flex: none; height: 62px } #hub .fz-kpi-g[data-g="gauge"] { height: 96px }
+        #hub .fz-feed { overflow: visible; flex: none }
+        #hub .fz-donut { flex: none; height: 150px } #hub .fz-bars { flex: none; height: 180px }
+    }
+    @media (min-width: 640px) and (max-width: 900px) {
+        #hub .fz-side { display: grid; grid-template-columns: 1fr 1fr; align-items: start } #hub #hub-ov { grid-row: span 2 }
+        #hub .fz-bottom { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr) }
+    }
+    @media (max-width: 760px) {
+        #hub .fz-donut { height: 130px }
         #hub .fz-win { left: 10px !important; right: 10px; top: auto !important; bottom: 10px; width: auto; max-height: 78dvh }
     }
 
@@ -3845,14 +3877,14 @@
         </div>
     </div>
 
-    <!-- ══════ HUB SPHINX ALLIANCE — tableau de bord givré : la forêt enneigée en fond, les devises posées
-         sur le paysage (un clic : ondulation + vitre liquide), le compte et l'agenda dans des cartes de verre ══════ -->
+    <!-- ══════ HUB SPHINX ALLIANCE — tableau de bord givré sur un écran : la forêt enneigée en fond (un clic : ondulation),
+         le compte, l'agenda, le fil et les graphiques dans des cartes de verre qui s'animent à l'ouverture ══════ -->
     <div id="hub" class="screen">
         <canvas class="hub-sky" id="hub-sky" aria-hidden="true"></canvas>
         <div class="hub-photo" aria-hidden="true"></div>
         <div class="hub-veil" aria-hidden="true"></div>
         <div class="fz" id="hub-scene">
-            <header class="fz-top">
+            <header class="fz-top hz-in" style="--d:0">
                 <div class="fz-brand"><span class="fz-logo">⚜</span><span class="fz-name">Sphinx Alliance</span></div>
                 <div class="fz-search fg">
                     <i class="ti ti-search" aria-hidden="true"></i>
@@ -3866,7 +3898,7 @@
                     <button type="button" class="fz-user fg" onclick="openSettings()" title="Paramètres"><span class="fz-av" id="hub-av">?</span><span class="fz-un"><b id="hub-un">—</b><span id="hub-ur">Membre</span></span></button>
                 </div>
             </header>
-            <nav class="fz-rail fg" aria-label="Modules">
+            <nav class="fz-rail fg hz-in" style="--d:1" aria-label="Modules">
                 <button type="button" class="on" aria-current="page" title="Accueil"><i class="ti ti-layout-dashboard"></i></button>
                 <button type="button" data-open="fxdesk" title="Performance Tracker"><i class="ti ti-chart-line"></i></button>
                 <button type="button" data-open="fxmacro" data-view="macro" title="FX Macro Compass"><i class="ti ti-world"></i></button>
@@ -3876,32 +3908,23 @@
                 <span class="fz-rail-sep"></span>
                 <button type="button" onclick="openSettings()" title="Paramètres"><i class="ti ti-settings"></i></button>
             </nav>
-            <section class="fz-map" id="hub-map" aria-label="Les devises sur le paysage">
-                <div class="fz-hello"><b id="hub-greet">Bonjour</b><span id="hub-date"></span></div>
-                <svg class="fz-zone" id="hub-zone" aria-hidden="true"></svg>
-                <div class="fz-marks" id="hub-marks"></div>
-                <div class="fz-ctrl">
-                    <div class="fz-orbs">
-                        <button type="button" class="fz-orb" id="hub-say" title="Écouter le point du jour" aria-label="Écouter le point du jour"><i class="ti ti-volume"></i></button>
-                        <button type="button" class="fz-orb big" data-open="fxmacro" data-view="live" title="Live TV" aria-label="Ouvrir Live TV"><i class="ti ti-player-play-filled"></i></button>
-                    </div>
-                    <div class="fz-layers" id="hub-layers" role="group" aria-label="Ce qu'affichent les devises"></div>
-                </div>
+            <section class="fz-map" id="hub-map" aria-label="Paysage">
+                <div class="fz-hello hz-in" style="--d:1"><b id="hub-greet">Bonjour</b><span id="hub-date"></span></div>
             </section>
-            <aside class="fz-side">
-                <section class="fz-card fg" id="hub-ov">
+            <div class="fz-side">
+                <section class="fz-card fg hz-in" style="--d:2" id="hub-ov">
                     <div class="fz-ch"><h2>Compte de trading</h2><div class="fz-jr" id="hub-jr"></div><button type="button" class="fz-sq" data-open="fxdesk" title="Ouvrir le Performance Tracker" aria-label="Ouvrir le Performance Tracker"><i class="ti ti-arrow-up-right"></i></button></div>
                     <div class="fz-kpis" id="hub-kpis"><div class="fz-empty">Chargement du compte…</div></div>
                 </section>
-                <section class="fz-card fg" id="hub-next"><div class="fz-empty">Chargement de l'agenda…</div></section>
-                <section class="fz-card fg fz-feedc">
+                <section class="fz-card fg hz-in" style="--d:3" id="hub-next"><div class="fz-empty">Chargement de l'agenda…</div></section>
+                <section class="fz-card fg fz-feedc hz-in" style="--d:6">
                     <div class="fz-ch"><h2>Fil de l'alliance</h2><button type="button" class="fz-link" data-open="macroprep">Voir tout</button></div>
                     <div class="fz-feed" id="hub-feed"><div class="fz-empty">Chargement…</div></div>
                 </section>
-            </aside>
+            </div>
             <div class="fz-bottom">
-                <section class="fz-card fg" id="hub-pairs"></section>
-                <section class="fz-card fg" id="hub-months"></section>
+                <section class="fz-card fg hz-in" style="--d:4" id="hub-pairs"></section>
+                <section class="fz-card fg hz-in" style="--d:5" id="hub-months"></section>
             </div>
         </div>
         <section class="fz-win" id="hub-win" role="dialog" aria-labelledby="hub-win-t" hidden></section>
@@ -6728,16 +6751,12 @@ Ce qui manque ou est daté.`;
       }
       c.fillStyle = light ? 'rgba(40,52,70,.55)' : 'rgba(0,0,0,.6)'; c.fillRect(0, hz - 1, W, 2);   // ligne des quais
     }
-    const HUB = { x: {}, xAt: 0, clock: null, skyKey: '', layer: 'force', months: 12 };
-    try { const l = localStorage.getItem('sphinx_hub_layer'); if (['force', 'biais', 'taux', 'semaine'].includes(l)) HUB.layer = l; } catch (e) {}
+    const HUB = { x: {}, xAt: 0, clock: null, skyKey: '', months: 12, done: {}, sig: {}, jr: null };
     const HUB_FLAG = { USD: '🇺🇸', EUR: '🇪🇺', GBP: '🇬🇧', JPY: '🇯🇵', CHF: '🇨🇭', CAD: '🇨🇦', AUD: '🇦🇺', NZD: '🇳🇿', CNH: '🇨🇳', CNY: '🇨🇳' };
-    const HUB_NAME = { USD: 'États-Unis', EUR: 'Zone euro', GBP: 'Royaume-Uni', JPY: 'Japon', CHF: 'Suisse', CAD: 'Canada', AUD: 'Australie', NZD: 'Nouvelle-Zélande', CNH: 'Chine', CNY: 'Chine' };
-    const HUB_SAY = { USD: 'le dollar américain', EUR: "l'euro", GBP: 'la livre sterling', JPY: 'le yen', CHF: 'le franc suisse', CAD: 'le dollar canadien', AUD: 'le dollar australien', NZD: 'le dollar néo-zélandais', CNH: 'le yuan' };
-    // emplacement de chaque devise sur le paysage (% de la zone ; le point est en bas de l'étiquette)
-    const HUB_POS = { USD: [15, 27], EUR: [38, 17], GBP: [86, 18], JPY: [11, 60], CHF: [33, 46], CAD: [91, 50], AUD: [21, 88], NZD: [44, 80], CNH: [84, 88] };
-    const HUB_POS_M = { USD: [18, 17], EUR: [52, 11], GBP: [84, 19], JPY: [16, 36], CHF: [84, 37], CAD: [16, 95], AUD: [50, 98], NZD: [84, 95], CNH: [84, 77] };
+    const HUB_NAME = { USD: 'États-Unis', EUR: 'Zone euro', GBP: 'Royaume-Uni', JPY: 'Japon', CHF: 'Suisse', CAD: 'Canada', AUD: 'Australie', NZD: 'Nouvelle-Zélande', CNH: 'Chine' };
     const hubEsc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const hubCalm = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const hubVP = () => window.innerWidth + 'x' + window.innerHeight;
     function hubPhoto() {
         if (HUB.photo !== undefined) return;
         HUB.photo = null;
@@ -6761,21 +6780,48 @@ Ce qui manque ou est daté.`;
         g.innerHTML = '<i></i><i></i><i></i>' + Array.from({ length: 9 }, (_, k) => '<b style="--a:' + (k * 40 + 12) + 'deg;--d:' + (44 + (k * 23) % 30) + 'px"></b>').join('');
         box.appendChild(g); setTimeout(() => g.remove(), 1500);
     }
-    // ── vitre liquide transparente, ouverte depuis l'élément cliqué ──
+    // ── ouverture : les cartes montent (CSS), puis chaque graphique se dessine la première fois qu'il reçoit ses données ──
+    function hubIntro() {
+        const hub = document.getElementById('hub'); if (!hub) return;
+        HUB.done = {}; HUB.sig = {};
+        hub.classList.remove('intro'); if (hubCalm()) return;
+        void hub.offsetWidth; hub.classList.add('intro');
+    }
+    function hubFirst(k) { if (HUB.done[k]) return false; HUB.done[k] = true; return !hubCalm(); }
+    // un bloc n'est redessiné que si ses données ou la taille de la fenêtre changent (sinon son animation serait coupée)
+    function hubSame(k, sig) { if (HUB.sig[k] === sig) return true; HUB.sig[k] = sig; return false; }
+    const HUB_FMT = { money: v => '$' + hubShort(v), signed: v => hubSigned(v), pct: v => Math.round(v) + '%', int: v => String(Math.round(v)) };
+    // chiffres qui défilent jusqu'à leur valeur
+    function hubCount(root) {
+        if (hubCalm()) return;
+        root.querySelectorAll('[data-to]').forEach(el => {
+            const to = +el.dataset.to, fmt = HUB_FMT[el.dataset.fmt] || HUB_FMT.int, final = el.textContent;
+            const card = el.closest('.hz-in'), d = card ? parseFloat(getComputedStyle(card).getPropertyValue('--d')) || 0 : 0;
+            const t0 = performance.now() + 500 + d * 90, dur = 1300;
+            el.textContent = fmt(0);
+            const step = now => {
+                if (!el.isConnected) return;
+                const k = Math.max(0, Math.min(1, (now - t0) / dur)), e = 1 - Math.pow(1 - k, 3);
+                el.textContent = k >= 1 ? final : fmt(to * e);
+                if (k < 1) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+        });
+    }
+    // ── vitre liquide transparente, ouverte depuis l'élément cliqué (cloche, recherche) ──
     let hubWinKey = null, hubWinAnchor = null;
     function hubWinPlace() {
         const w = document.getElementById('hub-win'), a = hubWinAnchor; if (!w || w.hidden || !a) return;
-        const o = a.getBoundingClientRect(), dot = a.querySelector('.mk-d'), d = dot ? dot.getBoundingClientRect() : o;
-        const cx = d.left + d.width / 2, cy = d.top + d.height / 2, W = window.innerWidth, H = window.innerHeight;
+        const o = a.getBoundingClientRect(), W = window.innerWidth, H = window.innerHeight;
         if (W > 760) {
             w.style.left = '0px'; w.style.top = '0px';
             const pw = w.offsetWidth, ph = w.offsetHeight;
-            let x = cx + 34; if (x + pw > W - 14) x = cx - 34 - pw; x = Math.max(14, Math.min(W - 14 - pw, x));
-            let y = cy - Math.min(ph * .3, 120); y = Math.max(14, Math.min(H - 14 - ph, y));
+            let x = o.left + o.width / 2 > W / 2 ? o.right - pw : o.left; x = Math.max(14, Math.min(W - 14 - pw, x));
+            let y = o.bottom + 12; if (y + ph > H - 14) y = Math.max(14, H - 14 - ph);
             w.style.left = Math.round(x) + 'px'; w.style.top = Math.round(y) + 'px';
         }
         const r = w.getBoundingClientRect();
-        w.style.setProperty('--ox', Math.round(cx - r.left) + 'px'); w.style.setProperty('--oy', Math.round(cy - r.top) + 'px');
+        w.style.setProperty('--ox', Math.round(o.left + o.width / 2 - r.left) + 'px'); w.style.setProperty('--oy', Math.round(o.top + o.height / 2 - r.top) + 'px');
     }
     function hubWinOpen(key, html, anchor) {
         const w = document.getElementById('hub-win'); if (!w) return;
@@ -6783,12 +6829,12 @@ Ce qui manque ou est daté.`;
         if (hubWinKey) hubWinClose(true);
         hubWinKey = key; hubWinAnchor = anchor; w.innerHTML = html; w.classList.remove('in', 'out'); w.hidden = false;
         hubWinPlace(); void w.offsetWidth; w.classList.add('in');
-        if (anchor) anchor.setAttribute('aria-expanded', 'true');
+        if (anchor && anchor.tagName === 'BUTTON') anchor.setAttribute('aria-expanded', 'true');
         const x = w.querySelector('[data-close]'); if (x) x.focus({ preventScroll: true });
     }
     function hubWinClose(instant) {
         const key = hubWinKey; if (!key) return; hubWinKey = null;
-        const w = document.getElementById('hub-win'); if (hubWinAnchor) hubWinAnchor.setAttribute('aria-expanded', 'false');
+        const w = document.getElementById('hub-win'); if (hubWinAnchor && hubWinAnchor.tagName === 'BUTTON') hubWinAnchor.setAttribute('aria-expanded', 'false');
         if (!w) return;
         if (instant || hubCalm()) { w.hidden = true; w.classList.remove('in', 'out'); return; }
         w.classList.remove('in'); void w.offsetWidth; w.classList.add('out');
@@ -6797,7 +6843,7 @@ Ce qui manque ou est daté.`;
     function hubGo(el) {
         const v = el.dataset.view, ccy = el.dataset.ccy;
         if (v) { try { localStorage.setItem('fxmt_view', v); const f = document.getElementById('fxMacroFrame'), w = f && f.contentWindow; if (w && typeof w.setView === 'function') { w.setView(v); if (ccy && typeof w.select === 'function') setTimeout(() => { try { w.select(ccy); } catch (e) {} }, 300); } } catch (e) {} }
-        hubWinClose(true); try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+        hubWinClose(true);
         openScreen(el.dataset.open);
     }
     (function () {
@@ -6805,25 +6851,21 @@ Ce qui manque ou est daté.`;
         window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (!document.getElementById('hub').classList.contains('active')) return; hubSky(false); renderHub(); hubWinPlace(); }, 180); });
         document.addEventListener('click', e => {
             const hub = document.getElementById('hub'); if (!hub || !hub.classList.contains('active') || !e.target.closest) return;
-            const t = e.target, at = (sel) => t.closest(sel);
-            const pt = (el) => { const r = el.getBoundingClientRect(); return e.detail ? [e.clientX, e.clientY] : [r.left + r.width / 2, r.top + r.height / 2]; };
+            const at = sel => e.target.closest(sel);
             if (at('#hub-win [data-close]')) { hubWinClose(); return; }
             if (at('#hub-win [data-go]')) { hubGo(at('#hub-win [data-go]')); return; }
             if (at('#hub-win')) return;
             const res = at('#hub .fz-res'); if (res) { hubSearchAct(res); return; }
             if (!at('#hub .fz-search')) hubSearchHide();
-            const mk = at('#hub .mk'); if (mk) { const d = mk.querySelector('.mk-d').getBoundingClientRect(); hubRipple(d.left + d.width / 2, d.top + d.height / 2); hubCcyWin(mk.dataset.ccy, mk); return; }
             if (at('#hub-bell')) { hubBellWin(at('#hub-bell')); return; }
-            if (at('#hub-say')) { hubRipple(...pt(at('#hub-say'))); hubSpeak(); return; }
-            const ly = at('#hub .fz-layers button'); if (ly) { HUB.layer = ly.dataset.layer; try { localStorage.setItem('sphinx_hub_layer', HUB.layer); } catch (er) {} hubRenderLayers(); hubRenderMarks(); return; }
-            const mo = at('#hub [data-months]'); if (mo) { HUB.months = HUB.months === 12 ? 6 : 12; hubRenderMonths(); return; }
-            const op = at('#hub [data-open]'); if (op) { if (op.classList.contains('fz-orb')) hubRipple(...pt(op)); hubGo(op); return; }
+            if (at('#hub [data-months]')) { HUB.months = HUB.months === 12 ? 6 : 12; HUB.done.months = false; hubRenderMonths(); return; }
+            const op = at('#hub [data-open]'); if (op) { hubGo(op); return; }
             if (at('#hub .fz-map') && !at('#hub button, #hub a, #hub input')) { hubRipple(e.clientX, e.clientY); hubWinClose(); return; }
             if (!at('#hub button, #hub a, #hub input')) hubWinClose();
         });
         document.addEventListener('keydown', e => {
             if (!document.getElementById('hub') || !document.getElementById('hub').classList.contains('active')) return;
-            if (e.key === 'Escape') { if (hubWinKey) { const a = hubWinAnchor; hubWinClose(); if (a) a.focus({ preventScroll: true }); } hubSearchHide(); }
+            if (e.key === 'Escape') { if (hubWinKey) { const a = hubWinAnchor; hubWinClose(); if (a && a.focus) a.focus({ preventScroll: true }); } hubSearchHide(); }
         });
         const q = () => document.getElementById('hub-q');
         document.addEventListener('input', e => { if (e.target === q()) hubSearch(e.target.value); });
@@ -6835,7 +6877,7 @@ Ce qui manque ou est daté.`;
             else if (e.key === 'Enter') { e.preventDefault(); hubSearchAct(items[Math.max(0, i)]); }
         });
     })();
-    // ── recherche : modules, devises, synthèses Daily FX, set-ups ──
+    // ── recherche : devises, modules, synthèses Daily FX, set-ups ──
     const HUB_MODS = [['Performance Tracker', 'fxdesk', '', 'ti-chart-line'], ['FX Macro Compass · Dashboard', 'fxmacro', 'macro', 'ti-world'], ['Page Macro · 8 économies', 'fxmacro', 'compare', 'ti-map'],
         ['Daily FX', 'macroprep', '', 'ti-news'], ['Set-ups fondamentaux', 'setups', '', 'ti-target'], ['Calendrier économique', 'fxmacro', 'calendrier', 'ti-calendar-event'], ['Live TV', 'fxmacro', 'live', 'ti-player-play'],
         ['Taux · banques centrales', 'fxmacro', 'taux', 'ti-building-bank'], ['Saisonnalité', 'fxmacro', 'saisonnalite', 'ti-chart-arcs'], ['COT · positionnement', 'fxmacro', 'cot', 'ti-users'], ['DMX · particuliers', 'fxmacro', 'dmx', 'ti-users-group'],
@@ -6845,9 +6887,8 @@ Ce qui manque ou est daté.`;
     function hubSearch(raw) {
         const q = hubNorm(raw), box = document.getElementById('hub-qr'); if (!box) return;
         if (!q) { hubSearchHide(); return; }
-        const out = [], hit = s => hubNorm(s).includes(q) || q.split(' ').every(w => hubNorm(s).includes(w));
-        const mc = HUB.x.mc && HUB.x.mc.v ? HUB.x.mc.v.list : [];
-        Object.keys(HUB_NAME).filter(c => c !== 'CNY').forEach(c => { const pair = q.replace(/ /g, ''); if (hit(c + ' ' + HUB_NAME[c]) || (pair.length >= 6 && pair.includes(c.toLowerCase()))) { const x = mc.find(m => m.code === c); out.push({ k: 'ccy', id: c, ic: HUB_FLAG[c] || c, t: c + ' · ' + HUB_NAME[c], s: x && x.score != null ? 'Macro Compass ' + x.score + '/100 · ' + String(x.biasLabel || '').replace(/^\S*[\u{1F300}-\u{1FAFF}☀-➿]\S*\s*/u, '') : 'Devise', e: 'Devise' }); } });
+        const out = [], hit = s => hubNorm(s).includes(q) || q.split(' ').every(w => hubNorm(s).includes(w)), mc = hubCcyList();
+        Object.keys(HUB_NAME).forEach(c => { const pair = q.replace(/ /g, ''); if (hit(c + ' ' + HUB_NAME[c]) || (pair.length >= 6 && pair.includes(c.toLowerCase()))) { const x = mc.find(m => m.code === c); out.push({ k: 'ccy', id: c, ic: HUB_FLAG[c] || c, t: c + ' · ' + HUB_NAME[c], s: x && x.score != null ? 'Macro Compass ' + x.score + '/100 · ' + hubBias(x) : 'Devise', e: 'Devise' }); } });
         HUB_MODS.forEach(([n, o, v, ic]) => { if (hit(n)) out.push({ k: 'mod', open: o, view: v, ic: '<span class="ti ' + ic + '"></span>', t: n, s: 'Ouvrir le module', e: 'Module' }); });
         ((HUB.x.notes && HUB.x.notes.v) || []).forEach(n => { if (hit((n.event || '') + ' ' + (n.tags || []).join(' '))) out.push({ k: 'mod', open: 'macroprep', ic: '📰', t: n.event || 'Synthèse', s: 'Daily FX · ' + hubShortDay(n.date) + ((n.tags || []).length ? ' · ' + n.tags.slice(0, 3).join(', ') : ''), e: 'Synthèse' }); });
         ((HUB.x.setups && HUB.x.setups.v) || []).forEach(x => { if (hit((x.pair || '') + ' ' + (x.pair || '').replace(/\W/g, ''))) out.push({ k: 'mod', open: 'setups', ic: '🎯', t: 'Set-up ' + (x.pair || ''), s: (FS_VERDICT_LABEL[x.verdict] || 'à analyser'), e: 'Set-up' }); });
@@ -6857,7 +6898,7 @@ Ce qui manque ou est daté.`;
     }
     function hubSearchAct(b) {
         hubSearchHide(); const q = document.getElementById('hub-q'); if (q) { q.value = ''; q.blur(); }
-        if (b.dataset.k === 'ccy') { const mk = document.querySelector('#hub .mk[data-ccy="' + b.dataset.id + '"]'); if (mk) { const d = mk.querySelector('.mk-d').getBoundingClientRect(); hubRipple(d.left + d.width / 2, d.top + d.height / 2); hubCcyWin(b.dataset.id, mk); } return; }
+        if (b.dataset.k === 'ccy') { hubCcyWin(b.dataset.id, document.querySelector('#hub .fz-search')); return; }
         hubGo({ dataset: { open: b.dataset.o, view: b.dataset.v || '' } });
     }
     const HUB_SESS = [['Sydney', 'Australia/Sydney', 8, 17], ['Tokyo', 'Asia/Tokyo', 9, 18], ['Londres', 'Europe/London', 8, 17], ['New York', 'America/New_York', 8, 17]];
@@ -6882,6 +6923,7 @@ Ce qui manque ou est daté.`;
         if (!user || !db) return;
         if (!unsubTrades) { try { loadTrades(user.uid); loadJournals(user.uid); } catch (e) { console.warn('hub : compte', e); } }
         hubPhoto(); HUB.skyKey = ''; requestAnimationFrame(() => hubSky(true));
+        hubIntro();
         hubTick(); clearInterval(HUB.clock); HUB.clock = setInterval(() => { if (document.getElementById('hub').classList.contains('active')) hubTick(); }, 30000);
         renderHub();
         if (Date.now() - HUB.xAt > 10 * 60e3) hubLoadExtras();
@@ -6890,11 +6932,10 @@ Ce qui manque ou est daté.`;
         HUB.xAt = Date.now();
         const api = async path => { const r = await fetch(path, { cache: 'no-store' }); const j = await r.json(); if (!r.ok || !j || j.error) throw new Error((j && j.error) || 'HTTP ' + r.status); return j; };
         const jobs = {
-            mc: async () => { const snap = await db.collection('macroCompass').get(); const list = []; let meta = null; snap.forEach(d => { if (d.id === '_meta') meta = d.data(); else list.push(Object.assign({ code: d.id }, d.data())); }); return { list, meta }; },
+            mc: async () => { const snap = await db.collection('macroCompass').get(); const list = []; snap.forEach(d => { if (d.id !== '_meta') list.push(Object.assign({ code: d.id }, d.data())); }); return { list }; },
             rates: async () => { const d = await db.collection('config').doc('rateExpectations').get(); return d.exists ? (d.data().banks || {}) : {}; },
             notes: async () => (await db.collection('macroNotes').orderBy('date', 'desc').limit(30).get()).docs.map(d => d.data()),
             setups: async () => (await db.collection('fundSetups').orderBy('updatedAt', 'desc').limit(8).get()).docs.map(d => Object.assign({ id: d.id }, d.data())),
-            fg: async () => (await api('/api/feargreed')).fear_and_greed,
             cal: async () => (await api('/api/calendar')).events || []
         };
         await Promise.all(Object.entries(jobs).map(async ([k, fn]) => {
@@ -6910,7 +6951,7 @@ Ce qui manque ou est daté.`;
         const j = journals.find(x => x.id === activeJournalId) || journals[0];
         const T = rawTrades.filter(t => (t.journalId || 'main') === j.id).slice().sort((a, b) => hubDay(a).localeCompare(hubDay(b)));
         const start = j.capital || 0, net = T.reduce((a, t) => a + ptN(t.pnl), 0), now = new Date(), month = hubKey(now).slice(0, 7);
-        const pm = new Date(now.getFullYear(), now.getMonth() - 1, 1), prevMonth = hubKey(pm).slice(0, 7);
+        const prevMonth = hubKey(new Date(now.getFullYear(), now.getMonth() - 1, 1)).slice(0, 7);
         let bal = start; const pts = [start]; T.forEach(t => { bal += ptN(t.pnl); pts.push(bal); });
         const wins = T.filter(t => t.outcome === 'WIN').length, losses = T.filter(t => t.outcome === 'LOSS').length;
         const byMonth = {}; T.forEach(t => { const k = hubDay(t).slice(0, 7); (byMonth[k] = byMonth[k] || { v: 0, n: 0 }); byMonth[k].v += ptN(t.pnl); byMonth[k].n++; });
@@ -6920,48 +6961,58 @@ Ce qui manque ou est daté.`;
         return { j, T, start, net, cur: start + net, pts, win: wins + losses ? wins / (wins + losses) * 100 : null,
             month: mT.reduce((a, t) => a + ptN(t.pnl), 0), prev: (byMonth[prevMonth] || { v: 0 }).v, mT, mCurve, byMonth, pairs, last8: T.slice(-8) };
     }
-    const hubSigned = v => (v > 0 ? '+' : v < 0 ? '−' : '') + '$' + ptNf0.format(Math.abs(Math.round(v)));
+    const hubSigned = v => (Math.round(v) > 0 ? '+' : Math.round(v) < 0 ? '−' : '') + '$' + ptNf0.format(Math.abs(Math.round(v)));
     const hubShort = v => { const a = Math.abs(v), s = v < 0 ? '−' : ''; return a >= 1e6 ? s + (a / 1e6).toFixed(2).replace('.', ',') + 'M' : a >= 1e4 ? s + (a / 1e3).toFixed(1).replace('.', ',') + 'k' : s + ptNf0.format(Math.round(a)); };
     const hubShortDay = d => { const x = ptDate(d); return x ? x.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }).replace('.', '') : '—'; };
     const hubAgo = ms => { const m = Math.max(0, (Date.now() - ms) / 60000); return m < 60 ? Math.round(m) + ' min' : m < 1440 ? Math.round(m / 60) + ' h' : Math.round(m / 1440) + ' j'; };
     const hubBias = c => String((c && c.biasLabel) || '').replace(/^\S*[\u{1F300}-\u{1FAFF}☀-➿]\S*\s*/u, '') || (c && c.bias) || '';
-    const hubVs = v => /⬆|↑|▲|↗|\+/.test(v || '') ? ['▲', 'pos', 'en hausse'] : /⬇|↓|▼|↘|−|-/.test(v || '') ? ['▼', 'neg', 'en baisse'] : ['=', '', 'stable'];
-    // petites courbes (SVG à la vraie largeur)
+    const hubVs = v => /⬆|↑|▲|↗|\+/.test(v || '') ? 'en hausse' : /⬇|↓|▼|↘|−|-/.test(v || '') ? 'en baisse' : 'stable';
+    // ── graphiques, dessinés à la taille réelle de leur place ──
     function hubSmooth(P) { if (P.length < 2) return ''; let d = 'M' + P[0][0].toFixed(1) + ' ' + P[0][1].toFixed(1); for (let i = 1; i < P.length; i++) { const [x0, y0] = P[i - 1], [x1, y1] = P[i], mx = (x0 + x1) / 2; d += ' C' + mx.toFixed(1) + ' ' + y0.toFixed(1) + ' ' + mx.toFixed(1) + ' ' + y1.toFixed(1) + ' ' + x1.toFixed(1) + ' ' + y1.toFixed(1); } return d; }
     function hubScale(vals, H, pad) { const lo = Math.min(...vals), hi = Math.max(...vals), r = (hi - lo) || Math.abs(hi) || 1; return v => pad + (H - 2 * pad) * (1 - (v - lo) / r); }
+    const hubSvg = (W, H, body, lbl) => '<svg viewBox="0 0 ' + W + ' ' + H + '" ' + (lbl ? 'role="img" aria-label="' + hubEsc(lbl) + '"' : 'aria-hidden="true"') + '>' + body + '</svg>';
     function hubArea(vals, W, H) {
-        if (vals.length < 2) return '';
-        const y = hubScale(vals, H, 6), P = vals.map((v, i) => [2 + (W - 4) * i / (vals.length - 1), y(v)]), line = hubSmooth(P);
-        return '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true"><defs><linearGradient id="hzA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6ff" stop-opacity=".45"/><stop offset="1" stop-color="#cfe6ff" stop-opacity="0"/></linearGradient></defs>'
-            + '<path d="' + line + ' L' + (W - 2) + ' ' + H + ' L2 ' + H + ' Z" fill="url(#hzA)"/><path d="' + line + '" fill="none" stroke="#e6f2ff" stroke-width="1.8"/></svg>';
+        if (vals.length < 2 || W < 10 || H < 10) return '';
+        const y = hubScale(vals, H, 4), P = vals.map((v, i) => [2 + (W - 4) * i / (vals.length - 1), y(v)]), line = hubSmooth(P);
+        return hubSvg(W, H, '<defs><linearGradient id="hzA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6ff" stop-opacity=".45"/><stop offset="1" stop-color="#cfe6ff" stop-opacity="0"/></linearGradient></defs>'
+            + '<path class="hz-fade" d="' + line + ' L' + (W - 2) + ' ' + H + ' L2 ' + H + ' Z" fill="url(#hzA)"/><path class="hz-draw" pathLength="1" d="' + line + '" fill="none" stroke="#e6f2ff" stroke-width="1.8" stroke-linecap="round"/>');
     }
     function hubLolli(T, W, H) {
-        if (!T.length) return '';
-        const v = T.map(t => ptN(t.pnl)), mx = Math.max(...v.map(Math.abs)) || 1, base = v.some(x => x < 0) ? H / 2 + 4 : H - 6, sc = (base - 10) / mx, best = v.indexOf(Math.max(...v));
-        let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true"><line x1="0" x2="' + W + '" y1="' + base + '" y2="' + base + '" stroke="rgba(200,222,246,.18)"/>';
-        v.forEach((x, i) => { const cx = 8 + (W - 16) * (v.length > 1 ? i / (v.length - 1) : .5), cy = base - x * sc; s += '<line x1="' + cx.toFixed(1) + '" x2="' + cx.toFixed(1) + '" y1="' + base + '" y2="' + cy.toFixed(1) + '" stroke="' + (x < 0 ? 'rgba(255,173,184,.75)' : 'rgba(230,242,255,.8)') + '" stroke-width="2"/>'
-            + '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + (i === best ? 4.5 : 3.5) + '" fill="' + (i === best ? '#9cc8f0' : x < 0 ? '#ffadb8' : '#f2f8ff') + '" stroke="#0c1726" stroke-width="1.5"/>'
-            + (i === best && x > 0 ? '<rect x="' + (cx - 15).toFixed(1) + '" y="' + (cy - 19).toFixed(1) + '" width="30" height="13" rx="4" fill="#eaf4ff"/><text x="' + cx.toFixed(1) + '" y="' + (cy - 9.5).toFixed(1) + '" text-anchor="middle" style="fill:#0c1726;font-weight:700">Max</text>' : ''); });
-        return s + '</svg>';
+        if (!T.length || W < 10 || H < 10) return '';
+        const v = T.map(t => ptN(t.pnl)), pos = Math.max(0, ...v), neg = Math.max(0, ...v.map(x => -x)), r = (pos + neg) || 1, top = pos > 0 ? 18 : 5, bot = 5;
+        const base = top + (H - top - bot) * pos / r, sc = (H - top - bot) / r, best = v.indexOf(Math.max(...v));
+        let s = '<line x1="0" x2="' + W + '" y1="' + base.toFixed(1) + '" y2="' + base.toFixed(1) + '" stroke="rgba(200,222,246,.18)"/>';
+        v.forEach((x, i) => {
+            const cx = 8 + (W - 16) * (v.length > 1 ? i / (v.length - 1) : .5), cy = base - x * sc, top1 = i === best && x > 0;
+            s += '<line class="hz-grow ' + (x < 0 ? 'dn' : 'up') + '" style="--k:' + i + '" x1="' + cx.toFixed(1) + '" x2="' + cx.toFixed(1) + '" y1="' + base.toFixed(1) + '" y2="' + cy.toFixed(1) + '" stroke="' + (x < 0 ? 'rgba(255,173,184,.75)' : 'rgba(230,242,255,.8)') + '" stroke-width="2"/>'
+                + '<circle class="hz-pop" style="--k:' + i + '" cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + (top1 ? 4.5 : 3.5) + '" fill="' + (top1 ? '#9cc8f0' : x < 0 ? '#ffadb8' : '#f2f8ff') + '" stroke="#0c1726" stroke-width="1.5"/>'
+                + (top1 ? '<g class="hz-pop" style="--k:' + (i + 2) + '"><rect x="' + (cx - 15).toFixed(1) + '" y="' + (cy - 19).toFixed(1) + '" width="30" height="13" rx="4" fill="#eaf4ff"/><text x="' + cx.toFixed(1) + '" y="' + (cy - 9.5).toFixed(1) + '" text-anchor="middle" style="fill:#0c1726;font-weight:700">Max</text></g>' : '');
+        });
+        return hubSvg(W, H, s);
     }
     function hubLine(vals, W, H) {
-        if (!vals.length) return '';
-        const V = vals.length === 1 ? [0, vals[0]] : [0].concat(vals), y = hubScale(V, H, 8), P = V.map((v, i) => [4 + (W - 12) * i / (V.length - 1), y(v)]), L = P[P.length - 1];
-        let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">';
-        for (let i = 0; i <= 8; i++) { const x = 4 + (W - 8) * i / 8; s += '<line x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="4" y2="' + (H - 2) + '" stroke="rgba(200,222,246,.12)" stroke-dasharray="1 3"/>'; }
-        return s + '<path d="' + hubSmooth(P) + '" fill="none" stroke="#e6f2ff" stroke-width="1.8"/><circle cx="' + L[0].toFixed(1) + '" cy="' + L[1].toFixed(1) + '" r="4" fill="#f2f8ff" stroke="#5e97d0" stroke-width="2"/></svg>';
+        if (!vals.length || W < 10 || H < 10) return '';
+        const V = [0].concat(vals), y = hubScale(V, H, 6), P = V.map((v, i) => [4 + (W - 12) * i / (V.length - 1), y(v)]), L = P[P.length - 1];
+        let s = '';
+        for (let i = 0; i <= 8; i++) { const x = 4 + (W - 8) * i / 8; s += '<line x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="2" y2="' + (H - 1) + '" stroke="rgba(200,222,246,.12)" stroke-dasharray="1 3"/>'; }
+        return hubSvg(W, H, s + '<path class="hz-draw" pathLength="1" d="' + hubSmooth(P) + '" fill="none" stroke="#e6f2ff" stroke-width="1.8" stroke-linecap="round"/><circle class="hz-pop" style="--k:14" cx="' + L[0].toFixed(1) + '" cy="' + L[1].toFixed(1) + '" r="4" fill="#f2f8ff" stroke="#5e97d0" stroke-width="2"/>');
     }
     function hubGauge(p, W, H) {
-        const r = Math.min(W / 2 - 8, H - 10), cx = W / 2, cy = H - 4, a = Math.max(0, Math.min(100, p || 0)) / 100;
-        const arc = f => { const t = Math.PI * (1 - f); return (cx + r * Math.cos(t)).toFixed(1) + ' ' + (cy - r * Math.sin(t)).toFixed(1); };
-        return '<svg viewBox="0 0 ' + W + ' ' + H + '" style="height:' + H + 'px" aria-hidden="true"><path d="M' + arc(0) + ' A' + r + ' ' + r + ' 0 0 1 ' + arc(1) + '" fill="none" stroke="rgba(200,222,246,.14)" stroke-width="8" stroke-linecap="round"/>'
-            + (a > 0 ? '<path d="M' + arc(0) + ' A' + r + ' ' + r + ' 0 0 1 ' + arc(a) + '" fill="none" stroke="url(#hzG)" stroke-width="8" stroke-linecap="round"/>' : '')
-            + '<defs><linearGradient id="hzG" x1="0" x2="1"><stop offset="0" stop-color="#5e97d0"/><stop offset="1" stop-color="#e6f2ff"/></linearGradient></defs>'
-            + '<text x="' + cx + '" y="' + (cy - 12) + '" text-anchor="middle" style="fill:#eef5ff;font-size:20px;font-weight:500">' + (p == null ? '—' : Math.round(p) + '%') + '</text><text x="' + cx + '" y="' + (cy - 1) + '" text-anchor="middle" style="letter-spacing:.1em">TOUS LES TRADES</text></svg>';
+        if (W < 20 || H < 20) return '';
+        const sw = Math.max(6, Math.min(10, H * .11)), cy = H - 4, r = Math.max(12, Math.min(W / 2 - sw, cy - sw / 2 - 2)), cx = W / 2, a = Math.max(0, Math.min(100, p || 0)) / 100;
+        const pt = f => { const t = Math.PI * (1 - f); return (cx + r * Math.cos(t)).toFixed(1) + ' ' + (cy - r * Math.sin(t)).toFixed(1); };
+        const fs = Math.max(13, Math.min(24, r * .38));
+        return hubSvg(W, H, '<defs><linearGradient id="hzG" x1="0" x2="1"><stop offset="0" stop-color="#5e97d0"/><stop offset="1" stop-color="#e6f2ff"/></linearGradient></defs>'
+            + '<path d="M' + pt(0) + ' A' + r + ' ' + r + ' 0 0 1 ' + pt(1) + '" fill="none" stroke="rgba(200,222,246,.14)" stroke-width="' + sw + '" stroke-linecap="round"/>'
+            + (a > 0 ? '<path class="hz-draw" pathLength="1" d="M' + pt(0) + ' A' + r + ' ' + r + ' 0 0 1 ' + pt(a) + '" fill="none" stroke="url(#hzG)" stroke-width="' + sw + '" stroke-linecap="round"/>' : '')
+            + '<text x="' + cx + '" y="' + (cy - (r > 34 ? 13 : 3)).toFixed(1) + '" text-anchor="middle" style="fill:#eef5ff;font-size:' + fs.toFixed(0) + 'px;font-weight:500"' + (p == null ? '>—' : ' data-to="' + Math.round(p) + '" data-fmt="pct">' + Math.round(p) + '%') + '</text>'
+            + (r > 34 ? '<text x="' + cx + '" y="' + (cy - 1) + '" text-anchor="middle" style="letter-spacing:.1em;font-size:8.5px">TOUS LES TRADES</text>' : ''), 'Win rate ' + (p == null ? 'non disponible' : Math.round(p) + ' %'));
     }
     function renderHub() {
-        if (!document.getElementById('hub-kpis')) return;
-        [hubRenderUser, hubRenderAccount, hubRenderLayers, hubRenderMarks, hubRenderNext, hubRenderBell, hubRenderFeed, hubRenderPairs, hubRenderMonths].forEach(f => { try { f(); } catch (e) { console.warn('hub', f.name, e); } });
+        const hub = document.getElementById('hub');
+        if (!hub || !hub.classList.contains('active') || !document.getElementById('hub-kpis')) return;
+        if (HUB.jr !== activeJournalId) { if (HUB.jr != null) ['acc', 'pairs', 'months'].forEach(k => { HUB.done[k] = false; }); HUB.jr = activeJournalId; }
+        [hubRenderUser, hubRenderAccount, hubRenderNext, hubRenderBell, hubRenderFeed, hubRenderPairs, hubRenderMonths].forEach(f => { try { f(); } catch (e) { console.warn('hub', f.name, e); } });
     }
     function hubRenderUser() {
         const u = auth && auth.currentUser; if (!u) return;
@@ -6972,68 +7023,47 @@ Ce qui manque ou est daté.`;
     }
     function hubRenderAccount() {
         const box = document.getElementById('hub-kpis'), A = hubAccount();
-        document.getElementById('hub-jr').innerHTML = journals.length > 1 ? journals.map(j => '<button type="button" aria-pressed="' + (j.id === activeJournalId) + '" onclick="switchJournal(\'' + j.id + '\')">' + hubEsc(j.name) + '</button>').join('') : '';
-        if (!A) { box.innerHTML = '<div class="fz-empty">Chargement du compte…</div>'; return; }
-        if (!A.T.length) { box.innerHTML = '<div class="fz-empty" style="grid-column:1/-1">' + (A.start > 0 ? 'Capital de départ $' + ptNf0.format(A.start) + ' · aucun trade enregistré pour l\'instant.' : 'Aucun trade enregistré. Ajoute ton capital de départ et tes trades dans le Performance Tracker.') + '</div>'; return; }
-        const w = Math.max(120, Math.round(((box.clientWidth || 340) - 10) / 2 - 24)), hasCap = A.start > 0, pct = hasCap ? A.net / A.start * 100 : null;
-        const k = (lbl, ic, val, tag, tagNeg, svg) => '<div class="fz-kpi"><div class="fz-kpi-h"><span>' + lbl + '</span><i class="ti ' + ic + '"></i></div><div class="fz-kpi-v"><b>' + val + '</b>' + (tag ? '<span class="fz-tag' + (tagNeg ? ' neg' : '') + '">' + tag + '</span>' : '') + '</div>' + svg + '</div>';
-        const lastP = A.T.length ? ptN(A.T[A.T.length - 1].pnl) : 0, trend = A.month > A.prev + 1 ? 'En hausse' : A.month < A.prev - 1 ? 'En baisse' : 'Stable';
-        box.innerHTML =
-            k(hasCap ? 'Capital actuel' : 'P&L cumulé', 'ti-wallet', '$' + hubShort(hasCap ? A.cur : A.net), hasCap ? (pct >= 0 ? '+' : '−') + Math.abs(pct).toFixed(1).replace('.', ',') + ' %' : '', hasCap && pct < 0, hubArea(A.pts, w, 62))
-            + k('Derniers trades', 'ti-arrows-exchange', String(A.mT.length) + '<small>ce mois</small>', hubSigned(lastP), lastP < 0, hubLolli(A.last8, w, 62))
-            + k('P&L du mois', 'ti-calendar-stats', hubSigned(A.month).replace('$', '$'), trend, trend === 'En baisse', hubLine(A.mCurve, w, 62))
-            + k('Win rate', 'ti-gauge', '', '', false, hubGauge(A.win, w, 90));
-    }
-    function hubRenderLayers() {
-        const el = document.getElementById('hub-layers'); if (!el) return;
-        el.innerHTML = [['force', 'Force'], ['biais', 'Biais'], ['taux', 'Taux'], ['semaine', 'Semaine']].map(([k, l]) => '<button type="button" data-layer="' + k + '" aria-pressed="' + (HUB.layer === k) + '">' + l + '</button>').join('');
+        const jr = journals.length > 1 ? journals.map(j => '<button type="button" aria-pressed="' + (j.id === activeJournalId) + '" onclick="switchJournal(\'' + j.id + '\')">' + hubEsc(j.name) + '</button>').join('') : '';
+        const jrEl = document.getElementById('hub-jr'); if (jrEl.innerHTML !== jr) jrEl.innerHTML = jr;
+        if (!A) { if (!hubSame('acc', 'load')) box.innerHTML = '<div class="fz-empty">Chargement du compte…</div>'; return; }
+        if (!A.T.length) { if (!hubSame('acc', 'vide|' + A.j.id + '|' + A.start)) box.innerHTML = '<div class="fz-empty">' + (A.start > 0 ? 'Capital de départ $' + ptNf0.format(A.start) + ' · aucun trade enregistré pour l\'instant.' : 'Aucun trade enregistré. Ajoute ton capital de départ et tes trades dans le Performance Tracker.') + '</div>'; return; }
+        if (hubSame('acc', [A.j.id, A.T.length, Math.round(A.net), A.start, hubVP()].join('|'))) return;
+        const an = hubFirst('acc'), hasCap = A.start > 0, pct = hasCap ? A.net / A.start * 100 : null;
+        const num = (v, fmt) => '<span data-to="' + v + '" data-fmt="' + fmt + '">' + HUB_FMT[fmt](v) + '</span>';
+        const tile = (lbl, ic, val, tag, tagNeg, g) => '<div class="fz-kpi"><div class="fz-kpi-h"><span>' + lbl + '</span><i class="ti ' + ic + '"></i></div>'
+            + (val ? '<div class="fz-kpi-v"><b>' + val + '</b>' + (tag ? '<span class="fz-tag' + (tagNeg ? ' neg' : '') + '">' + tag + '</span>' : '') + '</div>' : '') + '<div class="fz-kpi-g" data-g="' + g + '"></div></div>';
+        const lastP = ptN(A.T[A.T.length - 1].pnl), trend = A.month > A.prev + 1 ? 'En hausse' : A.month < A.prev - 1 ? 'En baisse' : 'Stable';
+        box.classList.toggle('hz-a', an);
+        box.innerHTML = tile(hasCap ? 'Capital actuel' : 'P&L cumulé', 'ti-wallet', hasCap ? num(A.cur, 'money') : num(A.net, 'signed'), hasCap ? (pct >= 0 ? '+' : '−') + Math.abs(pct).toFixed(1).replace('.', ',') + ' %' : '', hasCap && pct < 0, 'area')
+            + tile('Derniers trades', 'ti-arrows-exchange', num(A.mT.length, 'int') + '<small>ce mois</small>', hubSigned(lastP), lastP < 0, 'lolli')
+            + tile('P&L du mois', 'ti-calendar-stats', num(A.month, 'signed'), trend, trend === 'En baisse', 'line')
+            + tile('Win rate', 'ti-gauge', '', '', false, 'gauge');
+        const draw = { area: (w, h) => hubArea(A.pts, w, h), lolli: (w, h) => hubLolli(A.last8, w, h), line: (w, h) => hubLine(A.mCurve, w, h), gauge: (w, h) => hubGauge(A.win, w, h) };
+        box.querySelectorAll('.fz-kpi-g').forEach(g => { g.innerHTML = draw[g.dataset.g](g.clientWidth, g.clientHeight); });
+        if (an) hubCount(box);
     }
     function hubCcyList() {
         const mc = HUB.x.mc && HUB.x.mc.v; if (!mc) return [];
-        return mc.list.filter(c => c.code && HUB_POS[c.code] && !(c.notCovered === true || c.notCovered === 'True'))
+        return mc.list.filter(c => c.code && HUB_NAME[c.code] && !(c.notCovered === true || c.notCovered === 'True'))
             .map(c => { const P = ['croissance', 'inflation', 'politiqueMonetaire', 'geopolitique'].map(k => c.pillars && c.pillars[k] && +c.pillars[k].score).filter(v => isFinite(v));
                 const sc = c.score === '' || c.score == null || !isFinite(+c.score) ? (P.length ? Math.round(P.reduce((a, v) => a + v, 0) / P.length) : null) : Math.round(+c.score);
                 return Object.assign({}, c, { score: sc, rank: c.rank === '' || c.rank == null || !isFinite(+c.rank) ? 99 : +c.rank }); });
     }
     function hubRate(code) { const b = HUB.x.rates && HUB.x.rates.v && HUB.x.rates.v[code]; return b && b.rate ? String(b.rate) : ''; }
-    function hubRenderMarks() {
-        const box = document.getElementById('hub-marks'), zone = document.getElementById('hub-zone'), map = document.getElementById('hub-map'); if (!box) return;
-        const L = hubCcyList(), mobile = window.innerWidth <= 760, POS = mobile ? HUB_POS_M : HUB_POS;
-        if (!L.length) { box.innerHTML = ''; zone.innerHTML = ''; return; }
-        const top = L.filter(c => c.score != null).sort((a, b) => a.rank - b.rank || b.score - a.score)[0];
-        box.innerHTML = L.map(c => {
-            const vs = hubVs(c.vsLastWeek), b = String(c.bias || c.biasLabel || '').toLowerCase();
-            let val = '', cls = '';
-            if (HUB.layer === 'force') { val = c.score != null ? c.score + '/100' : '—'; cls = c.score >= 60 ? 'up' : c.score != null && c.score <= 40 ? 'dn' : ''; }
-            else if (HUB.layer === 'biais') { val = hubBias(c) || '—'; cls = /hauss/.test(b) ? 'up' : /baiss/.test(b) ? 'dn' : ''; }
-            else if (HUB.layer === 'taux') { val = hubRate(c.code) || '—'; }
-            else { val = vs[2]; cls = vs[1] === 'pos' ? 'up' : vs[1] === 'neg' ? 'dn' : ''; }
-            const isTop = top && c.code === top.code, [x, y] = POS[c.code];
-            return '<button type="button" class="mk ' + cls + (isTop ? ' top' : '') + '" data-ccy="' + c.code + '" style="--x:' + x + '%;--y:' + y + '%" aria-expanded="false" aria-label="' + hubEsc(c.code + ' — ' + val + (isTop ? ' — devise la plus forte' : '')) + '"><span class="mk-l">' + (isTop ? '<span class="ti ti-check" aria-hidden="true" style="color:#2f6fb0;font-size:13px"></span>' : '<i></i>') + '<b>' + c.code + '</b><span>· ' + hubEsc(val) + '</span>' + (isTop && HUB.layer === 'force' ? '<span class="mk-pf">· plus forte</span>' : '') + '</span><span class="mk-s"></span><span class="mk-d"></span></button>';
-        }).join('');
-        if (hubWinKey && hubWinKey.startsWith('ccy-')) { const a = box.querySelector('.mk[data-ccy="' + hubWinKey.slice(4) + '"]'); if (a) { hubWinAnchor = a; a.setAttribute('aria-expanded', 'true'); } else hubWinClose(true); }
-        // zone entourant la devise la plus forte
-        zone.innerHTML = '';
-        if (top && map) {
-            const W = box.clientWidth, H = box.clientHeight, [x, y] = POS[top.code], cx = W * x / 100, cy = H * y / 100 + 6, s = mobile ? .7 : 1;
-            const P = [[-78, -8], [-42, -66], [40, -72], [86, -14], [62, 46], [-34, 50]].map(([dx, dy]) => (cx + dx * s).toFixed(1) + ',' + (cy + dy * s).toFixed(1)).join(' ');
-            zone.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-            zone.innerHTML = '<polygon points="' + P + '" fill="rgba(220,236,255,.07)" stroke="rgba(235,245,255,.85)" stroke-width="1.5" stroke-linejoin="round"/>';
-        }
-    }
     function hubCcyWin(code, anchor) {
-        const c = hubCcyList().find(x => x.code === code); if (!c) return;
-        const vs = hubVs(c.vsLastWeek), p = c.pillars || {}, rate = hubRate(code), s = c.score;
+        const c = hubCcyList().find(x => x.code === code);
+        const head = '<div class="fw-h"><span class="fz-flag">' + (HUB_FLAG[code] || '') + '</span><div><b id="hub-win-t">' + code + ' · ' + hubEsc(HUB_NAME[code] || '') + '</b><span>' + (c ? (c.rank < 99 ? 'Rang ' + c.rank + ' · ' : '') + hubEsc(hubBias(c)) : 'Macro Compass') + '</span></div><button type="button" class="fw-x" data-close aria-label="Fermer"><span class="ti ti-x"></span></button></div>';
+        const go = '<div class="fw-go"><button type="button" data-go data-open="fxmacro" data-view="macro" data-ccy="' + code + '">Ouvrir dans le Macro Compass</button></div>';
+        if (!c) { hubWinOpen('ccy-' + code, head + '<div class="fw-p">' + (HUB.x.mc ? 'Pas encore de fiche pour cette devise.' : 'Chargement…') + '</div>' + go, anchor); return; }
+        const p = c.pillars || {}, rate = hubRate(code), s = c.score;
         const pil = [['croissance', 'Croissance'], ['inflation', 'Inflation'], ['politiqueMonetaire', 'Politique monétaire'], ['geopolitique', 'Géopolitique']].filter(([k]) => p[k] && p[k].score != null);
-        const html = '<div class="fw-h"><span class="fz-flag">' + (HUB_FLAG[code] || '') + '</span><div><b id="hub-win-t">' + code + ' · ' + hubEsc(HUB_NAME[code] || '') + '</b><span>' + (c.rank < 99 ? 'Rang ' + c.rank + ' · ' : '') + hubEsc(hubBias(c)) + '</span></div><button type="button" class="fw-x" data-close aria-label="Fermer"><span class="ti ti-x"></span></button></div>'
-            + (s != null ? '<div class="fw-score"><b>' + s + '</b><span>/100 · ' + vs[2] + ' sur la semaine</span></div><div class="fw-bar"><i style="width:' + Math.max(0, Math.min(100, s)) + '%"></i></div>' : '')
+        hubWinOpen('ccy-' + code, head
+            + (s != null ? '<div class="fw-score"><b>' + s + '</b><span>/100 · ' + hubVs(c.vsLastWeek) + ' sur la semaine</span></div><div class="fw-bar"><i style="width:' + Math.max(0, Math.min(100, s)) + '%"></i></div>' : '')
             + (rate ? '<div class="fw-k">Taux directeur</div><div class="fw-p">' + hubEsc(rate) + '</div>' : '')
             + (c.callout ? '<div class="fw-p"><b>' + hubEsc(c.callout) + '</b></div>' : '')
             + (c.driver ? '<div class="fw-k">Driver</div><div class="fw-p">' + hubEsc(c.driver) + '</div>' : '')
             + (pil.length ? '<div class="fw-k">Piliers</div><div class="fw-pil">' + pil.map(([k, l]) => '<div>' + l + '<b>' + p[k].score + '</b><i><u style="width:' + Math.max(0, Math.min(100, +p[k].score)) + '%"></u></i></div>').join('') + '</div>' : '')
-            + (c.catalyseur ? '<div class="fw-k">À surveiller</div><div class="fw-p">' + hubEsc(c.catalyseur) + '</div>' : '')
-            + '<div class="fw-go"><button type="button" data-go data-open="fxmacro" data-view="macro" data-ccy="' + code + '">Ouvrir dans le Macro Compass</button></div>';
-        hubWinOpen('ccy-' + code, html, anchor);
+            + (c.catalyseur ? '<div class="fw-k">À surveiller</div><div class="fw-p">' + hubEsc(c.catalyseur) + '</div>' : '') + go, anchor);
     }
     function hubHigh() { const ca = HUB.x.cal; if (!ca || !ca.v) return []; const now = Date.now() / 1000; return ca.v.filter(e => e.impact === 'high' && e.t >= now - 1800).sort((a, b) => a.t - b.t); }
     function hubRenderBell() {
@@ -7043,7 +7073,7 @@ Ce qui manque ou est daté.`;
     }
     function hubBellWin(anchor) {
         const up = hubHigh().slice(0, 7), ca = HUB.x.cal;
-        const html = '<div class="fw-h"><span class="fz-flag" style="background:rgba(236,245,255,.9);color:#0c1726"><span class="ti ti-bell"></span></span><div><b id="hub-win-t">Annonces fortes</b><span>Les prochaines publications à fort impact</span></div><button type="button" class="fw-x" data-close aria-label="Fermer"><span class="ti ti-x"></span></button></div>'
+        const html = '<div class="fw-h"><span class="fz-flag" style="color:#0c1726"><span class="ti ti-bell"></span></span><div><b id="hub-win-t">Annonces fortes</b><span>Les prochaines publications à fort impact</span></div><button type="button" class="fw-x" data-close aria-label="Fermer"><span class="ti ti-x"></span></button></div>'
             + (!ca ? '<div class="fw-p">Chargement…</div>' : ca.err ? '<div class="fw-p">Calendrier indisponible (' + hubEsc(ca.err) + ').</div>' : !up.length ? '<div class="fw-p">Rien de fort dans les prochains jours.</div>'
             : up.map(e => { const d = new Date(e.t * 1000), same = d.toDateString() === new Date().toDateString(); return '<div class="fw-ev"><span>' + (same ? 'Auj.' : d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric' }).replace('.', '')) + '<br>' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + '</span><span><b>' + (HUB_FLAG[e.ccy] || '') + ' ' + hubEsc(e.title) + '</b>' + hubEsc([e.forecast ? 'consensus ' + e.forecast : '', e.previous ? 'précédent ' + e.previous : ''].filter(Boolean).join(' · ') || e.ccy) + '</span></div>'; }).join(''))
             + '<div class="fw-go"><button type="button" data-go data-open="fxmacro" data-view="calendrier">Ouvrir le calendrier</button></div>';
@@ -7053,18 +7083,19 @@ Ce qui manque ou est daté.`;
         const box = document.getElementById('hub-next'); if (!box) return;
         const ca = HUB.x.cal;
         if (!ca) return;
-        if (ca.err) { box.innerHTML = '<div class="fz-empty">Calendrier indisponible (' + hubEsc(ca.err) + ').</div>'; return; }
+        if (ca.err) { if (!hubSame('next', 'err')) box.innerHTML = '<div class="fz-empty">Calendrier indisponible (' + hubEsc(ca.err) + ').</div>'; return; }
         const nowS = Date.now() / 1000, mon = new Date(); mon.setHours(0, 0, 0, 0); mon.setDate(mon.getDate() - ((mon.getDay() + 6) % 7));
         const wk = ca.v.filter(e => e.impact === 'high' && e.t * 1000 >= mon.getTime() && e.t * 1000 < mon.getTime() + 7 * 864e5).sort((a, b) => a.t - b.t);
         const nx = hubHigh().find(e => e.t >= nowS - 60) || null, done = wk.filter(e => e.t < nowS).length;
-        if (!nx) { box.innerHTML = '<div class="fz-wo-k">Prochaine annonce forte</div><div class="fz-wo-t">Rien de fort dans les prochains jours</div>'; return; }
-        const d = new Date(nx.t * 1000), min = Math.max(0, Math.round((nx.t - nowS) / 60)), when = min < 1 ? 'maintenant' : min < 60 ? 'dans ' + min + ' min' : min < 1440 ? 'dans ' + Math.floor(min / 60) + ' h ' + String(min % 60).padStart(2, '0') : d.toLocaleDateString('fr-FR', { weekday: 'long' }) + ' ' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
-        const segs = wk.slice(0, 12);
-        box.innerHTML = '<div class="fz-wo-h"><div><div class="fz-wo-k">Prochaine annonce forte</div><div class="fz-wo-t">' + hubEsc(nx.title) + '</div></div>'
+        if (!nx) { if (!hubSame('next', 'rien')) box.innerHTML = '<div class="fz-wo-k">Prochaine annonce forte</div><div class="fz-wo-t">Rien de fort dans les prochains jours</div>'; return; }
+        const d = new Date(nx.t * 1000), min = Math.max(0, Math.round((nx.t - nowS) / 60)), when = min < 1 ? 'maintenant' : min < 60 ? 'dans ' + min + ' min' : min < 1440 ? 'dans ' + Math.floor(min / 60) + ' h ' + String(min % 60).padStart(2, '0') : d.toLocaleDateString('fr-FR', { weekday: 'long' });
+        if (hubSame('next', [nx.t, nx.title, when, done, wk.length, hubVP()].join('|'))) return;
+        const an = hubFirst('next'), segs = wk.slice(0, 12);
+        box.classList.toggle('hz-a', an);
+        box.innerHTML = '<div class="fz-wo-h"><div><div class="fz-wo-k">Prochaine annonce forte</div><div class="fz-wo-t" title="' + hubEsc(nx.title) + '">' + hubEsc(nx.title) + '</div><div class="fz-wo-s">' + hubEsc([nx.forecast ? 'Consensus ' + nx.forecast : '', nx.previous ? 'précédent ' + nx.previous : ''].filter(Boolean).join(' · ') || 'Pas de consensus publié') + '</div></div>'
             + '<div class="fz-lead"><span class="fz-flag">' + (HUB_FLAG[nx.ccy] || '') + '</span><span>' + hubEsc(nx.ccy) + ' · ' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + '<b>' + hubEsc(when) + '</b></span></div>'
             + '<button type="button" class="fz-sq" data-open="fxmacro" data-view="calendrier" title="Ouvrir le calendrier" aria-label="Ouvrir le calendrier"><span class="ti ti-dots-vertical"></span></button></div>'
-            + (segs.length ? '<div class="fz-seg-l"><span>Annonces fortes cette semaine ' + done + '/' + wk.length + '</span><span>' + Math.round(done / wk.length * 100) + ' %</span></div><div class="fz-segs">' + segs.map(e => '<i class="' + (e.t < nowS ? 'done' : e === nx ? 'next' : '') + '" title="' + hubEsc(e.ccy + ' · ' + e.title) + '"></i>').join('') + '</div>' : '')
-            + '<div class="fz-wo-f">' + hubEsc([nx.forecast ? 'Consensus ' + nx.forecast : '', nx.previous ? 'précédent ' + nx.previous : ''].filter(Boolean).join(' · ') || 'Pas de consensus publié') + '</div>';
+            + (segs.length ? '<div class="fz-seg-l"><span>Annonces fortes cette semaine ' + done + '/' + wk.length + '</span><span>' + Math.round(done / wk.length * 100) + ' %</span></div><div class="fz-segs">' + segs.map((e, i) => '<i class="hz-seg' + (e.t < nowS ? ' done' : e === nx ? ' next' : '') + '" style="--k:' + i + '" title="' + hubEsc(e.ccy + ' · ' + e.title) + '"></i>').join('') + '</div>' : '');
     }
     function hubRenderFeed() {
         const box = document.getElementById('hub-feed'); if (!box) return;
@@ -7073,60 +7104,61 @@ Ce qui manque ou est daté.`;
         ((nt && nt.v) || []).slice(0, 6).forEach(n => { const tag = (n.tags || []).find(t => /^[A-Z]{3}$/.test(t)); items.push({ t: Date.parse((n.date || '') + 'T12:00:00') || 0, av: tag ? tag.slice(0, 2) : 'DF', b: n.event || 'Synthèse', s: [n.actual ? 'publié ' + n.actual : '', n.consensus ? 'consensus ' + n.consensus : ''].filter(Boolean).join(' · ') || 'Daily FX' + ((n.tags || []).length ? ' · ' + n.tags.slice(0, 3).join(', ') : ''), o: 'macroprep', day: true }); });
         ((su && su.v) || []).slice(0, 4).forEach(x => items.push({ t: +x.updatedAt || 0, av: 'SU', b: 'Set-up ' + (x.pair || ''), s: (FS_VERDICT_LABEL[x.verdict] ? 'Verdict IA : ' + FS_VERDICT_LABEL[x.verdict].toLowerCase() : 'À analyser') + (x.dir ? ' · ' + (/short|vente|sell/i.test(x.dir) ? 'vente' : 'achat') : ''), o: 'setups' }));
         items.sort((a, b) => b.t - a.t);
-        box.innerHTML = items.length ? items.slice(0, 6).map(i => '<button type="button" class="fz-fi" data-open="' + i.o + '"><span class="av">' + hubEsc(i.av) + '</span><span><b>' + hubEsc(i.b) + '</b><span>' + hubEsc(i.s) + '</span></span><em>' + (i.t ? (i.day && Date.now() - i.t < 864e5 ? 'auj.' : hubAgo(i.t)) : '') + '</em></button>').join('')
+        if (hubSame('feed', items.map(i => i.b + i.t).join('|') + '|' + Math.floor(Date.now() / 36e5) + '|' + hubVP())) return;
+        const an = items.length ? hubFirst('feed') : false;
+        box.classList.toggle('hz-a', an);
+        box.innerHTML = items.length ? items.slice(0, 8).map((i, k) => '<button type="button" class="fz-fi hz-item" style="--k:' + k + '" data-open="' + i.o + '"><span class="av">' + hubEsc(i.av) + '</span><span><b>' + hubEsc(i.b) + '</b><span>' + hubEsc(i.s) + '</span></span><em>' + (i.t ? (i.day && Date.now() - i.t < 864e5 ? 'auj.' : hubAgo(i.t)) : '') + '</em></button>').join('')
             : '<div class="fz-empty">' + ((nt && nt.err) ? 'Synthèses indisponibles (' + hubEsc(nt.err) + ').' : 'Rien de publié pour le moment.') + '</div>';
+        // on ne montre que les lignes entières qui tiennent dans la carte
+        if (box.scrollHeight > box.clientHeight + 1) { let cut = false; [...box.children].forEach(c => { if (cut || c.offsetTop + c.offsetHeight > box.clientHeight + 1) { c.hidden = true; cut = true; } }); }
     }
+    function hubArc(cx, cy, r, f) { f = Math.min(Math.max(f, .001), .9999); const a = f * 2 * Math.PI; return 'M' + cx + ' ' + (cy - r).toFixed(1) + ' A' + r.toFixed(1) + ' ' + r.toFixed(1) + ' 0 ' + (f > .5 ? 1 : 0) + ' 1 ' + (cx + r * Math.sin(a)).toFixed(1) + ' ' + (cy - r * Math.cos(a)).toFixed(1); }
     function hubRenderPairs() {
         const box = document.getElementById('hub-pairs'); if (!box) return;
         const A = hubAccount(), head = '<div class="fz-ch"><div><h2>Paires tradées</h2><small>Part des trades' + (A ? ' · ' + hubEsc(A.j.name) : '') + '</small></div></div>';
-        if (!A || !A.T.length) { box.innerHTML = head + '<div class="fz-empty">' + (A ? 'Aucun trade enregistré.' : 'Chargement…') + '</div>'; return; }
-        const top = Object.entries(A.pairs).sort((a, b) => b[1] - a[1]).slice(0, 3), n = A.T.length, C = ['#dcedff', '#9cc8f0', '#5e97d0'];
-        let svg = '<svg viewBox="0 0 150 150" role="img" aria-label="Part des trades par paire">';
-        top.forEach(([p, k], i) => { const r = 64 - i * 13, L = 2 * Math.PI * r, f = k / n; svg += '<circle cx="75" cy="75" r="' + r + '" fill="none" stroke="rgba(200,222,246,.12)" stroke-width="8"/><circle cx="75" cy="75" r="' + r + '" fill="none" stroke="' + C[i] + '" stroke-width="8" stroke-linecap="round" stroke-dasharray="' + (L * f).toFixed(1) + ' ' + L.toFixed(1) + '" transform="rotate(-90 75 75)"/>'; });
-        svg += '<text x="75" y="76" text-anchor="middle" style="font-size:24px;font-weight:500">' + n + '</text><text x="75" y="92" text-anchor="middle" style="font-size:8.5px;letter-spacing:.12em;fill:rgba(190,208,232,.7)">TRADES</text></svg>';
-        box.innerHTML = head + '<div class="fz-donut">' + svg + '<div class="fz-leg">' + top.map(([p, k], i) => '<div style="--c:' + C[i] + '"><span>' + hubEsc(p) + '</span><b>' + Math.round(k / n * 100) + '%</b></div>').join('') + '</div></div>';
+        if (!A || !A.T.length) { if (!hubSame('pairs', A ? 'vide' + A.j.id : 'load')) box.innerHTML = head + '<div class="fz-empty">' + (A ? 'Aucun trade enregistré.' : 'Chargement…') + '</div>'; return; }
+        if (hubSame('pairs', [A.j.id, A.T.length, hubVP()].join('|'))) return;
+        const an = hubFirst('pairs'), top = Object.entries(A.pairs).sort((a, b) => b[1] - a[1]).slice(0, 3), n = A.T.length, C = ['#dcedff', '#9cc8f0', '#5e97d0'];
+        box.classList.toggle('hz-a', an);
+        box.innerHTML = head + '<div class="fz-donut"></div>';
+        const g = box.querySelector('.fz-donut'), S = Math.max(70, Math.floor(Math.min(g.clientHeight, g.clientWidth * .55, 200))), c = S / 2, sw = Math.max(5, S * .055), gap = sw * 1.65, r0 = c - sw / 2 - 2;
+        let svg = '';
+        top.forEach(([p, k], i) => { const r = r0 - i * gap; svg += '<circle cx="' + c + '" cy="' + c + '" r="' + r.toFixed(1) + '" fill="none" stroke="rgba(200,222,246,.12)" stroke-width="' + sw.toFixed(1) + '"/><path class="hz-draw" style="--k:' + i + '" pathLength="1" d="' + hubArc(c, c, r, k / n) + '" fill="none" stroke="' + C[i] + '" stroke-width="' + sw.toFixed(1) + '" stroke-linecap="round"/>'; });
+        svg += '<text x="' + c + '" y="' + (c + S * .05).toFixed(1) + '" text-anchor="middle" style="font-size:' + (S * .16).toFixed(0) + 'px;font-weight:500" data-to="' + n + '" data-fmt="int">' + n + '</text><text x="' + c + '" y="' + (c + S * .15).toFixed(1) + '" text-anchor="middle" style="font-size:' + Math.max(7, S * .057).toFixed(1) + 'px;letter-spacing:.12em;fill:rgba(190,208,232,.7)">TRADES</text>';
+        g.innerHTML = '<svg width="' + S + '" height="' + S + '" viewBox="0 0 ' + S + ' ' + S + '" role="img" aria-label="Part des trades par paire">' + svg + '</svg><div class="fz-leg">' + top.map(([p, k], i) => '<div style="--c:' + C[i] + '"><span>' + hubEsc(p) + '</span><b data-to="' + Math.round(k / n * 100) + '" data-fmt="pct">' + Math.round(k / n * 100) + '%</b></div>').join('') + '</div>';
+        if (an) hubCount(g);
     }
     function hubRenderMonths() {
         const box = document.getElementById('hub-months'); if (!box) return;
         const A = hubAccount(), N = HUB.months;
         const head = '<div class="fz-ch"><div><h2>P&amp;L par mois</h2><small>Résultat net' + (A ? ' · ' + hubEsc(A.j.name) : '') + ', ' + N + ' derniers mois</small></div><button type="button" class="fz-pill" data-months>' + N + ' mois <span class="ti ti-chevron-down"></span></button><button type="button" class="fz-sq" data-open="fxdesk" title="Ouvrir le Performance Tracker" aria-label="Ouvrir le Performance Tracker"><span class="ti ti-arrow-up-right"></span></button></div>';
-        if (!A || !A.T.length) { box.innerHTML = head + '<div class="fz-empty">' + (A ? 'Aucun trade enregistré.' : 'Chargement…') + '</div>'; return; }
-        const now = new Date(), M = Array.from({ length: N }, (_, i) => { const d = new Date(now.getFullYear(), now.getMonth() - (N - 1 - i), 1); const k = hubKey(d).slice(0, 7); return { k, d, v: (A.byMonth[k] || { v: 0 }).v, n: (A.byMonth[k] || { n: 0 }).n }; });
-        const W = Math.max(260, (box.clientWidth || 520) - 32), H = 170, pl = 34, pb = 18, pt = 8, hi = Math.max(0, ...M.map(m => m.v)), lo = Math.min(0, ...M.map(m => m.v)), r = (hi - lo) || 1;
+        if (!A || !A.T.length) { if (!hubSame('months', (A ? 'vide' + A.j.id : 'load') + N)) box.innerHTML = head + '<div class="fz-empty">' + (A ? 'Aucun trade enregistré.' : 'Chargement…') + '</div>'; return; }
+        if (hubSame('months', [A.j.id, A.T.length, Math.round(A.net), N, hubVP()].join('|'))) return;
+        const an = hubFirst('months'), now = new Date(), M = Array.from({ length: N }, (_, i) => { const d = new Date(now.getFullYear(), now.getMonth() - (N - 1 - i), 1); const k = hubKey(d).slice(0, 7); return { k, d, v: (A.byMonth[k] || { v: 0 }).v, n: (A.byMonth[k] || { n: 0 }).n }; });
+        box.classList.toggle('hz-a', an);
+        box.innerHTML = head + '<div class="fz-bars"><div class="fz-tip" hidden></div></div>';
+        const wrap = box.querySelector('.fz-bars'), W = Math.max(200, wrap.clientWidth), H = Math.max(80, wrap.clientHeight), pl = 38, pb = 18, pt = 8;
+        const hi = Math.max(0, ...M.map(m => m.v)), lo = Math.min(0, ...M.map(m => m.v)), r = (hi - lo) || 1;
         const y = v => pt + (H - pt - pb) * (1 - (v - lo) / r), bw = Math.min(26, (W - pl) / N * .55);
-        let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Résultat net par mois"><defs><linearGradient id="hzB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f8ff"/><stop offset="1" stop-color="#8fbfeb"/></linearGradient><linearGradient id="hzN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc2cb"/><stop offset="1" stop-color="#e88a9a"/></linearGradient></defs>';
+        let s = '<defs><linearGradient id="hzB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f8ff"/><stop offset="1" stop-color="#8fbfeb"/></linearGradient><linearGradient id="hzN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc2cb"/><stop offset="1" stop-color="#e88a9a"/></linearGradient></defs>';
         [hi, 0, lo].filter((v, i, a) => a.indexOf(v) === i).forEach(v => { s += '<text x="' + (pl - 6) + '" y="' + (y(v) + 3).toFixed(1) + '" text-anchor="end">' + (v < 0 ? '−' : '') + '$' + hubShort(Math.abs(v)) + '</text>'; });
         s += '<line x1="' + pl + '" x2="' + W + '" y1="' + y(0).toFixed(1) + '" y2="' + y(0).toFixed(1) + '" stroke="rgba(200,222,246,.25)"/>';
-        M.forEach((m, i) => { const cx = pl + (W - pl) * (i + .5) / N, cur = i === N - 1, y0 = y(0), y1 = y(m.v);
+        M.forEach((m, i) => {
+            const cx = pl + (W - pl) * (i + .5) / N, cur = i === N - 1, y0 = y(0), y1 = y(m.v);
             s += '<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + pt + '" width="' + bw.toFixed(1) + '" height="' + (H - pt - pb) + '" rx="' + (bw / 2).toFixed(1) + '" fill="rgba(200,222,246,.07)"/>';
-            if (m.v) s += '<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + Math.min(y0, y1).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(2, Math.abs(y1 - y0)).toFixed(1) + '" rx="' + Math.min(bw / 2, Math.abs(y1 - y0) / 2).toFixed(1) + '" fill="url(#' + (m.v < 0 ? 'hzN' : 'hzB') + ')" opacity="' + (cur ? 1 : .78) + '"/>';
+            if (m.v) s += '<rect class="hz-grow ' + (m.v < 0 ? 'dn' : 'up') + '" style="--k:' + i + '" x="' + (cx - bw / 2).toFixed(1) + '" y="' + Math.min(y0, y1).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(2, Math.abs(y1 - y0)).toFixed(1) + '" rx="' + Math.min(bw / 2, Math.abs(y1 - y0) / 2).toFixed(1) + '" fill="url(#' + (m.v < 0 ? 'hzN' : 'hzB') + ')" opacity="' + (cur ? 1 : .8) + '"/>';
             s += '<text x="' + cx.toFixed(1) + '" y="' + (H - 4) + '" text-anchor="middle"' + (cur ? ' style="fill:#eef5ff"' : '') + '>' + m.d.toLocaleDateString('fr-FR', { month: 'short' }).replace('.', '') + '</text>'
-                + '<rect class="hz-hit" data-i="' + i + '" x="' + (cx - (W - pl) / N / 2).toFixed(1) + '" y="0" width="' + ((W - pl) / N).toFixed(1) + '" height="' + H + '" fill="transparent"/>'; });
-        box.innerHTML = head + '<div class="fz-bars">' + s + '</svg><div class="fz-tip" hidden></div></div>';
-        const svg = box.querySelector('svg'), tip = box.querySelector('.fz-tip');
-        svg.addEventListener('pointermove', e => { const h = e.target.closest && e.target.closest('.hz-hit'); if (!h) { tip.hidden = true; return; } const m = M[+h.dataset.i], R = svg.getBoundingClientRect(), cx = pl + (W - pl) * (+h.dataset.i + .5) / N;
+                + '<rect class="hz-hit" data-i="' + i + '" x="' + (cx - (W - pl) / N / 2).toFixed(1) + '" y="0" width="' + ((W - pl) / N).toFixed(1) + '" height="' + H + '" fill="transparent"/>';
+        });
+        wrap.insertAdjacentHTML('afterbegin', hubSvg(W, H, s, 'Résultat net par mois'));
+        const svg = wrap.querySelector('svg'), tip = wrap.querySelector('.fz-tip');
+        svg.addEventListener('pointermove', e => {
+            const h = e.target.closest && e.target.closest('.hz-hit'); if (!h) { tip.hidden = true; return; }
+            const m = M[+h.dataset.i], cx = pl + (W - pl) * (+h.dataset.i + .5) / N;
             tip.innerHTML = '<b>' + m.d.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }) + '</b><br><span class="' + (m.v > 0 ? 'pos' : m.v < 0 ? 'neg' : '') + '">' + hubSigned(m.v) + '</span> · ' + m.n + ' trade' + (m.n > 1 ? 's' : '');
-            tip.hidden = false; tip.style.left = (cx / W * R.width) + 'px'; tip.style.top = (y(Math.max(0, m.v)) / H * R.height) + 'px'; });
+            tip.hidden = false; tip.style.left = cx + 'px'; tip.style.top = y(Math.max(0, m.v)) + 'px';
+        });
         svg.addEventListener('pointerleave', () => { tip.hidden = true; });
-    }
-    // ── point du jour lu à voix haute (synthèse vocale du navigateur) ──
-    function hubSpeak() {
-        const ss = window.speechSynthesis, btn = document.getElementById('hub-say');
-        if (!ss || typeof SpeechSynthesisUtterance === 'undefined') { showToast('La lecture vocale n\'est pas disponible sur ce navigateur'); return; }
-        if (ss.speaking) { ss.cancel(); btn.classList.remove('on'); return; }
-        const say = [], h = new Date().getHours(); say.push(h < 12 ? 'Bonjour.' : h < 18 ? 'Bon après-midi.' : 'Bonsoir.');
-        const A = hubAccount();
-        if (A && A.T.length) say.push(A.start > 0 ? 'Capital actuel : ' + Math.round(A.cur).toLocaleString('fr-FR') + ' dollars, ' + (A.net >= 0 ? 'en hausse' : 'en baisse') + ' de ' + Math.abs(A.net / A.start * 100).toFixed(1).replace('.', ',') + ' pour cent depuis le départ.' : 'Résultat cumulé : ' + Math.round(A.net).toLocaleString('fr-FR') + ' dollars.');
-        if (A && A.mT.length) say.push('Ce mois-ci : ' + (A.month >= 0 ? 'plus ' : 'moins ') + Math.abs(Math.round(A.month)).toLocaleString('fr-FR') + ' dollars sur ' + A.mT.length + ' trade' + (A.mT.length > 1 ? 's' : '') + '.');
-        const nx = hubHigh()[0]; if (nx) { const d = new Date(nx.t * 1000); say.push('Prochaine annonce forte : ' + nx.title + ', ' + (HUB_NAME[nx.ccy] || nx.ccy) + ', ' + (d.toDateString() === new Date().toDateString() ? 'aujourd\'hui' : d.toLocaleDateString('fr-FR', { weekday: 'long' })) + ' à ' + d.getHours() + ' heures ' + (d.getMinutes() ? d.getMinutes() : '') + '.'); }
-        const L = hubCcyList().filter(c => c.score != null).sort((a, b) => a.rank - b.rank || b.score - a.score);
-        const lo = L.slice().sort((a, b) => a.score - b.score)[0];
-        if (L.length > 1) say.push('Devise la plus forte : ' + (HUB_SAY[L[0].code] || L[0].code) + ', ' + L[0].score + ' sur 100. La plus faible : ' + (HUB_SAY[lo.code] || lo.code) + ', ' + lo.score + '.');
-        const fg = HUB.x.fg && HUB.x.fg.v; if (fg && fg.score != null) say.push('Fear and Greed à ' + Math.round(fg.score) + '.');
-        const u = new SpeechSynthesisUtterance(say.join(' ')); u.lang = 'fr-FR'; u.rate = 1.02;
-        const v = (ss.getVoices() || []).find(x => /^fr/i.test(x.lang)); if (v) u.voice = v;
-        u.onend = u.onerror = () => btn.classList.remove('on');
-        btn.classList.add('on'); ss.speak(u);
     }
 
     function openScreen(id) {
@@ -7148,7 +7180,7 @@ Ce qui manque ou est daté.`;
         document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
         target.classList.add('active');
         window.scrollTo(0, 0);
-        if (id !== 'hub' && typeof hubWinClose === 'function') { hubWinClose(true); try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} }
+        if (id !== 'hub' && typeof hubWinClose === 'function') hubWinClose(true);
         if (id === 'hub' && auth && auth.currentUser) {
             try { hubEnter(auth.currentUser); } catch (e) { console.error('Hub :', e); }
         }

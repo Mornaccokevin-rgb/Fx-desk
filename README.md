@@ -14,16 +14,15 @@ du HTML/CSS/JS pur, hébergeable n'importe où.
 
 ## Accueil (hub)
 
-Après la connexion, un tableau de bord **givré** : photo de **forêt enneigée** en fond (`hub-bg.webp`, fixe), voile bleu nuit, cartes en verre bleu-ardoise et accents bleu glacier (même palette quel que soit le thème du site). Si la photo ne charge pas, une ville dessinée au canvas prend le relais.
+Après la connexion, un tableau de bord **givré** qui **tient sur un seul écran** d'ordinateur, sans défiler : photo de **forêt enneigée** en fond (`hub-bg.webp`, fixe, laissée libre au centre ; un clic dessus fait onduler de petits cercles), voile bleu nuit, cartes en verre bleu-ardoise et accents bleu glacier. Si la photo ne charge pas, une ville dessinée au canvas prend le relais. La grille s'adapte à la hauteur de la fenêtre (indicateurs plus compacts sous 800 px de haut) ; sur tablette étroite et téléphone, les cartes s'empilent et la page défile.
 
-- **En-tête** : recherche (devises, paires, modules, synthèses Daily FX, set-ups ; flèches + Entrée), sessions de marché ouvertes (Sydney, Tokyo, Londres, New York), heure, **cloche** (nombre d'annonces fortes restantes aujourd'hui ; un clic ouvre la liste des prochaines), profil (Membre / Rédacteur) vers les réglages.
+- **Ouverture animée** : la photo se pose, les cartes montent l'une après l'autre, puis les courbes se tracent, les barres et les sucettes poussent, les anneaux se remplissent, les segments de l'agenda s'allument et les chiffres défilent jusqu'à leur valeur. L'animation rejoue à chaque retour sur l'accueil, au changement de journal et au passage 12 / 6 mois ; elle est coupée si le système demande moins d'animations.
+- **En-tête** : recherche (devises, paires, modules, synthèses Daily FX, set-ups ; flèches + Entrée — une devise ouvre sa fiche dans une **vitre liquide transparente** : note /100, taux directeur, verdict, driver, piliers, à surveiller, lien vers le Compass), sessions de marché ouvertes, heure, **cloche** (annonces fortes restantes aujourd'hui ; un clic ouvre la liste des prochaines), profil (Membre / Rédacteur) vers les réglages.
 - **Rail** à gauche : Accueil, Performance Tracker, Macro Compass, Daily FX, Set-ups, Calendrier, Réglages.
-- **Les devises posées sur le paysage** (`macroCompass`) : 9 points, la plus forte entourée d'une zone ; quatre calques — **Force** (note /100), **Biais**, **Taux** (taux directeur, `config/rateExpectations`), **Semaine** (vs semaine passée). Un clic : **ondulation** de petits cercles autour du point et ouverture d'une **vitre liquide transparente** (note, taux, verdict, driver, piliers, à surveiller, lien vers le Compass). Fermeture : ✕, Échap ou clic ailleurs ; sur mobile la vitre monte du bas.
-- **🔊** lit le point du jour à voix haute (synthèse vocale du navigateur : capital, mois en cours, prochaine annonce forte, devise la plus forte et la plus faible, Fear & Greed). **▶** ouvre Live TV.
 - **Compte de trading** (journal actif, bascule entre journaux) : capital actuel et % depuis le départ (courbe du solde), derniers trades (8 derniers en sucettes, nombre ce mois), P&L du mois (courbe cumulée, tendance vs mois précédent), win rate (jauge).
-- **Prochaine annonce forte** (`/api/calendar`) : titre, devise, heure, compte à rebours, consensus / précédent, et les annonces fortes de la semaine en segments (passées / prochaine).
-- **Fil de l'alliance** : dernières synthèses Daily FX et set-ups (verdict de l'IA), du plus récent au plus ancien.
-- **Paires tradées** (anneaux des 3 paires les plus tradées, en % des trades) et **P&L par mois** (barres 12 ou 6 mois, survol, mois en cours en surbrillance).
+- **Prochaine annonce forte** (`/api/calendar`) : titre, consensus / précédent, devise, heure, compte à rebours, et les annonces fortes de la semaine en segments (passées / prochaine).
+- **Paires tradées** (anneaux des 3 paires les plus tradées, en % des trades), **P&L par mois** (barres 12 ou 6 mois, survol, mois en cours en surbrillance) et **Fil de l'alliance** (dernières synthèses Daily FX et set-ups ; seules les lignes entières qui tiennent sont affichées).
+- Les graphiques sont dessinés à la taille réelle de leur place et redessinés quand la fenêtre change de taille.
 
 ## Modules
 
